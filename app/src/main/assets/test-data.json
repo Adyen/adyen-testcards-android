@@ -1,0 +1,3459 @@
+{
+  "cardGroups": [
+    {
+      "group": "American Express (Amex)",
+      "logo": "amex",
+      "items": [
+        {
+          "cardnumber": "3700 0000 0000 002",
+          "expiry": "03/30",
+          "CVC": "7373",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "3700 0000 0100 018",
+          "expiry": "03/30",
+          "CVC": "7373",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "3714 4963 5398 431",
+          "expiry": "03/30",
+          "CVC": "7373",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Bancontact (BCMC)",
+      "logo": "card",
+      "items": [
+        {
+          "cardnumber": "5127 8809 9999 9990",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "BE",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6703 4444 4444 4449",
+          "expiry": "03/30",
+          "CVC": "n/a",
+          "country": "BE",
+          "secure3DS": true
+        },
+        {
+          "cardnumber": "4871 0499 9999 9910",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "BE",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Cartes Bancaires",
+      "logo": "cartebancaire",
+      "items": [
+        {
+          "cardnumber": "4360 0000 0100 0005",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "FR",
+          "secure3DS": true
+        },
+        {
+          "cardnumber": "4035 5010 0000 0008",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "FR",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4035 5014 2814 6300",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "FR",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "China UnionPay",
+      "logo": "cup",
+      "items": [
+        {
+          "cardnumber": "8171 9999 2766 0000",
+          "expiry": "10/30",
+          "CVC": "737",
+          "country": "CN",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "8171 9999 0000 0000 021",
+          "expiry": "10/30",
+          "CVC": "737",
+          "country": "CN",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6243 0300 0000 0001",
+          "expiry": "12/29",
+          "CVC": "737",
+          "country": "CN",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6250 9470 0000 0014",
+          "expiry": "03/30",
+          "CVC": "123",
+          "country": "n/a",
+          "secure3DS": true
+        },
+        {
+          "cardnumber": "6250 9460 0000 0016",
+          "expiry": "03/30",
+          "CVC": "123",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Dankort",
+      "logo": "dankort",
+      "items": [
+        {
+          "cardnumber": "5019 5555 4444 5555",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "DK",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4571 0000 0000 0001",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "DK",
+          "secure3DS": false
+        }
+      ]
+    },
+    {
+      "group": "Diners",
+      "logo": "diners",
+      "items": [
+        {
+          "cardnumber": "3600 6666 3333 44",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "3607 0500 0010 20",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "3056 9309 0259 04",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Discover",
+      "logo": "discover",
+      "items": [
+        {
+          "cardnumber": "6011 6011 6011 6611",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6445 6445 6445 6445",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "GB",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6011 1111 1111 1117",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Eftpos",
+      "logo": "card",
+      "items": [
+        {
+          "cardnumber": "4687 3801 0001 0006",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "AU",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4089 6700 0000 0014",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "AU",
+          "secure3DS": false
+        }
+      ]
+    },
+    {
+      "group": "Elo",
+      "logo": "card",
+      "items": [
+        {
+          "cardnumber": "5066 9911 1111 1118",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "BR",
+          "secure3DS": false
+        }
+      ]
+    },
+    {
+      "group": "Hipercard",
+      "logo": "card",
+      "items": [
+        {
+          "cardnumber": "6062 8288 8866 6688",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "BR",
+          "secure3DS": false
+        }
+      ]
+    },
+    {
+      "group": "JCB",
+      "logo": "jcb",
+      "items": [
+        {
+          "cardnumber": "3569 9900 1009 5841",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "3566 1111 1111 1113",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Maestro",
+      "logo": "maestro",
+      "items": [
+        {
+          "cardnumber": "6771 7980 2100 0008",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6771 7980 2100 0016",
+          "expiry": "03/30",
+          "CVC": "n/a",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5000 5500 0000 0029",
+          "expiry": "03/30",
+          "CVC": "n/a",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Mastercard",
+      "logo": "mc",
+      "items": [
+        {
+          "cardnumber": "2222 4000 7000 0005",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "CA",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5555 3412 4444 1115",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5577 0000 5577 0004",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "PL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5555 4444 3333 1111",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "GB",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "2222 4107 4036 0010",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5555 5555 5555 4444",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "GB",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "2222 4107 0000 0002",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "2222 4000 1000 0008",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "CA",
+          "secure3DS": true
+        },
+        {
+          "cardnumber": "2223 0000 4841 0010",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5130 2900 0000 0009",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "FR",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "2222 4000 6000 0007",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "CA",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "2223 5204 4356 0010",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "2222 4000 3000 0004",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "CA",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5100 0600 0000 0002",
+          "expiry": "12/29",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "2222 4000 5000 0009",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "CA",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5103 2219 1119 9245",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "BR",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5454 5454 5454 5454",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "UATP",
+      "logo": "card",
+      "items": [
+        {
+          "cardnumber": "1354 1001 4004 955",
+          "expiry": "03/30",
+          "CVC": "n/a",
+          "country": "n/a",
+          "secure3DS": false
+        }
+      ]
+    },
+    {
+      "group": "US Debit",
+      "logo": "card",
+      "items": [
+        {
+          "cardnumber": "4400 0020 0000 0004",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 0330 0330 0335",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5002 5100 0000 0013",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "5413 3300 3300 3303",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6011 6099 0000 0003",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "6445 6450 0000 0002",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        }
+      ]
+    },
+    {
+      "group": "Visa",
+      "logo": "visa",
+      "items": [
+        {
+          "cardnumber": "4111 1111 4555 1142",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4111 1120 1426 7661",
+          "expiry": "12/30",
+          "CVC": "737",
+          "country": "FR",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4988 4388 4388 4305",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "ES",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4166 6766 6766 6746",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": true
+        },
+        {
+          "cardnumber": "4646 4646 4646 4644",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "PL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 6200 0000 0007",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 0600 0000 0006",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4293 1891 0000 0008",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "AU",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4988 0800 0000 0000",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "IN",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4111 1111 1111 1111",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "NL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4444 3333 2222 1111",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "GB",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4001 5900 0000 0001",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "IL",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 1800 0000 0002",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "IN",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 0200 0000 0000",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 1600 0000 0004",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "IN",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4002 6900 0000 0008",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "AU",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4400 0000 0000 0008",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4484 6000 0000 0004",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4607 0000 0000 0009",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "MX",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4977 9494 9494 9497",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "FR",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 6400 0000 0005",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "AZ",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4003 5500 0000 0003",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "TW",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4000 7600 0000 0001",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "MU",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4017 3400 0000 0003",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "RU",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4005 5190 0000 0006",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4131 8400 0000 0003",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "GT",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4151 5000 0000 0008",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "US",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4199 3500 0000 0002",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "FR",
+          "secure3DS": false
+        },
+        {
+          "cardnumber": "4917 6100 0000 0000",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "n/a",
+          "secure3DS": true
+        }
+      ]
+    },
+    {
+      "group": "Visa Electron",
+      "logo": "visa",
+      "items": [
+        {
+          "cardnumber": "4001 0200 0000 0009",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "BR",
+          "secure3DS": false
+        }
+      ]
+    },
+    {
+      "group": "V Pay",
+      "logo": "vpay",
+      "items": [
+        {
+          "cardnumber": "4013 2500 0000 0000 006",
+          "expiry": "03/30",
+          "CVC": "737",
+          "country": "PL",
+          "secure3DS": false
+        }
+      ]
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "ach",
+      "name": "ACH",
+      "entries": [
+        {
+          "id": "ach:b9733c50",
+          "fields": [
+            {
+              "key": "account-owners-name",
+              "label": "Account Owner's Name",
+              "value": "Any name"
+            },
+            {
+              "key": "bank-account-number",
+              "label": "Bank account number",
+              "value": "Any correctly formatted account number. Example: 123456789"
+            },
+            {
+              "key": "bank-routing-number",
+              "label": "Bank routing number",
+              "value": "011000138 or 121000358"
+            },
+            {
+              "key": "account-owners-address",
+              "label": "Account Owner's Address",
+              "value": "Any correctly formatted US address."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alipay",
+      "name": "Alipay",
+      "entries": [
+        {
+          "id": "alipay:4a1826dc",
+          "fields": [
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "forex_1698906295803@alitest.com"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "111111"
+            },
+            {
+              "key": "payment-pin",
+              "label": "Payment PIN",
+              "value": "111111"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alipay-hong-kong",
+      "name": "Alipay Hong Kong",
+      "entries": [
+        {
+          "id": "alipay-hong-kong:d0209245",
+          "fields": [
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "hkbuyer_9709@alitest.com"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "a111111"
+            },
+            {
+              "key": "payment-pin",
+              "label": "Payment PIN",
+              "value": "b111111"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bacs",
+      "name": "BACS",
+      "entries": [
+        {
+          "id": "bacs:0955a420",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account name",
+              "value": "David Archer"
+            },
+            {
+              "key": "account-number",
+              "label": "Account Number",
+              "value": "40308669"
+            },
+            {
+              "key": "sort-code",
+              "label": "Sort Code",
+              "value": "560036"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "billdesk",
+      "name": "BillDesk",
+      "entries": [
+        {
+          "id": "billdesk:1996af31",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "4622943127237569"
+            },
+            {
+              "key": "static-otp",
+              "label": "Static OTP",
+              "value": "123456"
+            },
+            {
+              "key": "expiry",
+              "label": "Expiry",
+              "value": "12/2024"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "744"
+            },
+            {
+              "key": "response",
+              "label": "Response",
+              "value": "Success"
+            },
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Visa"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "IN"
+            },
+            {
+              "key": "3ds-enrolled",
+              "label": "3DS enrolled",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-mandate",
+              "label": "Allows create mandate",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-network-token",
+              "label": "Allows create network token",
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "billdesk:eba69cc0",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "4000000000000002"
+            },
+            {
+              "key": "static-otp",
+              "label": "Static OTP",
+              "value": "123456"
+            },
+            {
+              "key": "expiry",
+              "label": "Expiry",
+              "value": "12/2029"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "123"
+            },
+            {
+              "key": "response",
+              "label": "Response",
+              "value": "Success"
+            },
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Visa"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "IN"
+            },
+            {
+              "key": "3ds-enrolled",
+              "label": "3DS enrolled",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-mandate",
+              "label": "Allows create mandate",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-network-token",
+              "label": "Allows create network token",
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "billdesk:ff3ff182",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "5400000000000005"
+            },
+            {
+              "key": "static-otp",
+              "label": "Static OTP",
+              "value": "123456"
+            },
+            {
+              "key": "expiry",
+              "label": "Expiry",
+              "value": "12/2029"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "123"
+            },
+            {
+              "key": "response",
+              "label": "Response",
+              "value": "Success"
+            },
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Mastercard"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "IN"
+            },
+            {
+              "key": "3ds-enrolled",
+              "label": "3DS enrolled",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-mandate",
+              "label": "Allows create mandate",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-network-token",
+              "label": "Allows create network token",
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "billdesk:92a8ed4c",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "370000000000002"
+            },
+            {
+              "key": "static-otp",
+              "label": "Static OTP",
+              "value": "123456"
+            },
+            {
+              "key": "expiry",
+              "label": "Expiry",
+              "value": "12/2029"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "1234"
+            },
+            {
+              "key": "response",
+              "label": "Response",
+              "value": "Success"
+            },
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "American Express"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "IN"
+            },
+            {
+              "key": "3ds-enrolled",
+              "label": "3DS enrolled",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-mandate",
+              "label": "Allows create mandate",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-network-token",
+              "label": "Allows create network token",
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "billdesk:5394cd79",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "6522000000000006"
+            },
+            {
+              "key": "static-otp",
+              "label": "Static OTP",
+              "value": "123456"
+            },
+            {
+              "key": "expiry",
+              "label": "Expiry",
+              "value": "12/2029"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "123"
+            },
+            {
+              "key": "response",
+              "label": "Response",
+              "value": "Success"
+            },
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Rupay"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "IN"
+            },
+            {
+              "key": "3ds-enrolled",
+              "label": "3DS enrolled",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-mandate",
+              "label": "Allows create mandate",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-network-token",
+              "label": "Allows create network token",
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "billdesk:7c6382d9",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "5252520200034065"
+            },
+            {
+              "key": "static-otp",
+              "label": "Static OTP",
+              "value": "112223"
+            },
+            {
+              "key": "expiry",
+              "label": "Expiry",
+              "value": "12/2029"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "123"
+            },
+            {
+              "key": "response",
+              "label": "Response",
+              "value": "PBE10002 Insufficient funds"
+            },
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Mastercard - Credit"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "IN"
+            },
+            {
+              "key": "3ds-enrolled",
+              "label": "3DS enrolled",
+              "value": "Yes"
+            },
+            {
+              "key": "allows-create-mandate",
+              "label": "Allows create mandate",
+              "value": "No"
+            },
+            {
+              "key": "allows-create-network-token",
+              "label": "Allows create network token",
+              "value": "No"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blik",
+      "name": "BLIK",
+      "entries": [
+        {
+          "id": "blik:21500327",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "999 000"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "AUTHORIZED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Regular authorisation."
+            }
+          ]
+        },
+        {
+          "id": "blik:473d5c84",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "912 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "ALIAS_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Issuer declined due to security."
+            }
+          ]
+        },
+        {
+          "id": "blik:d61a94bd",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "927 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "TAS_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "The transaction has been declined."
+            }
+          ]
+        },
+        {
+          "id": "blik:356a0148",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "934 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "USER_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Shopper declined the transaction in the Issuer app."
+            }
+          ]
+        },
+        {
+          "id": "blik:fe4cbb4c",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "969 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "SEC_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Declined due to security."
+            }
+          ]
+        },
+        {
+          "id": "blik:749f7791",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "956 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "SYSTEM_ERROR"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "System error."
+            }
+          ]
+        },
+        {
+          "id": "blik:7f099169",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "961 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "GENERAL_ERROR"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "General error."
+            }
+          ]
+        },
+        {
+          "id": "blik:60927605",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "960 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "INSUFFICIENT_FUNDS"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Insufficient funds."
+            }
+          ]
+        },
+        {
+          "id": "blik:dfd6baac",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "989 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "TIMEOUT"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Timeout on the Issuer end."
+            }
+          ]
+        },
+        {
+          "id": "blik:fac6ea11",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "990 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "LIMIT_EXCEEDED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "BLIK transaction limit exceeded."
+            }
+          ]
+        },
+        {
+          "id": "blik:a3cbc78a",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "949 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "USER_TIMEOUT"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Shopper did not approve the transaction in time."
+            }
+          ]
+        },
+        {
+          "id": "blik:942c4d62",
+          "fields": [
+            {
+              "key": "blik-code",
+              "label": "BLIK Code",
+              "value": "902 111"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "ISSUER_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Issuer declined."
+            }
+          ]
+        },
+        {
+          "id": "blik:1d5afdad",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "288.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "ALIAS_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "The Issuer declines to process the Transaction with the Alias for security reasons."
+            }
+          ]
+        },
+        {
+          "id": "blik:d1853cec",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "192.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "TAS_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Ticket Authorisation System declined."
+            }
+          ]
+        },
+        {
+          "id": "blik:e61ec8d6",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "144.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "USER_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Declined by the user in Mobile Application."
+            }
+          ]
+        },
+        {
+          "id": "blik:323a14de",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "216.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "SEC_DECLINED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Declined for security reasons."
+            }
+          ]
+        },
+        {
+          "id": "blik:e72f4015",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "264.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "SYSTEM_ERROR"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "The system error."
+            }
+          ]
+        },
+        {
+          "id": "blik:11df8e4d",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "360.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "GENERAL_ERROR"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "The general error, must be applied in the case of unspecified error in the remaining items on this list."
+            }
+          ]
+        },
+        {
+          "id": "blik:239e2bd6",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "120.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "INSUFFICIENT_FUNDS"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "Insufficient funds."
+            }
+          ]
+        },
+        {
+          "id": "blik:61c3ba0a",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "312.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "TIMEOUT"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "It is returned in the case of the timeout in the Issuer’s systems except for the communication with the Mobile Application."
+            }
+          ]
+        },
+        {
+          "id": "blik:ffef1b15",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "96.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "LIMIT_EXCEEDED"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "The limit exceeded."
+            }
+          ]
+        },
+        {
+          "id": "blik:8822aa83",
+          "context": "Testing refusal reasons",
+          "fields": [
+            {
+              "key": "amount",
+              "label": "Amount",
+              "value": "336.00"
+            },
+            {
+              "key": "error-code",
+              "label": "Error code",
+              "value": "USER_TIMEOUT"
+            },
+            {
+              "key": "error-description",
+              "label": "Error description",
+              "value": "It is returned in the case of the timeout in the Mobile Application of the Issuer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boleto",
+      "name": "Boleto Bancário",
+      "entries": [
+        {
+          "id": "boleto:f35d285b",
+          "fields": [
+            {
+              "key": "shopper-name",
+              "label": "Shopper Name",
+              "value": "Any name"
+            },
+            {
+              "key": "social-security-number",
+              "label": "Social security number",
+              "value": "Any CPF or CNPJ number, for example, 56861752509"
+            },
+            {
+              "key": "billing-address",
+              "label": "Billing address",
+              "value": "Any correctly formatted BR address"
+            },
+            {
+              "key": "delivery-date",
+              "label": "Delivery date",
+              "value": "Any ISO 8601 date and time in UTC format, for example, 2023-12-31T23:00:00.000Z"
+            },
+            {
+              "key": "shopper-statement",
+              "label": "Shopper statement",
+              "value": "Any. If left blank, the statement will be populated with default Portuguese text."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brazil-vouchers",
+      "name": "Brazil vouchers",
+      "entries": [
+        {
+          "id": "brazil-vouchers:8a5a9c34",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Ticket (Edenred - Alimentação)"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "6033 4225 5384 5003"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "Any"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "418"
+            }
+          ]
+        },
+        {
+          "id": "brazil-vouchers:53f010a7",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Ticket (Edenred - Refeição)"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "6026 5145 1530 4787"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "Any"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "265"
+            }
+          ]
+        },
+        {
+          "id": "brazil-vouchers:031acc25",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Pluxee (Alimentação)"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "6033 8902 5703 4050"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "11/2034"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "164"
+            }
+          ]
+        },
+        {
+          "id": "brazil-vouchers:5522ceb5",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Pluxee (Refeição)"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "6060 7101 0440 1649"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "11/2032"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "507"
+            }
+          ]
+        },
+        {
+          "id": "brazil-vouchers:d1e8cf93",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Vale Refeição"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "6370 3671 0000 0993"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "01/2032"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "520"
+            }
+          ]
+        },
+        {
+          "id": "brazil-vouchers:a0368261",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Elo voucher"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "5067 2300 0000 0002"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "03/2030"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "737"
+            }
+          ]
+        },
+        {
+          "id": "brazil-vouchers:5dada0b4",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Visa voucher"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "4058 8600 0000 0000"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "03/2030"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "737"
+            }
+          ]
+        },
+        {
+          "id": "brazil-vouchers:35f2e969",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card type",
+              "value": "Mastercard voucher"
+            },
+            {
+              "key": "card-number",
+              "label": "Card number",
+              "value": "2340 6300 0000 0009"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "03/2030"
+            },
+            {
+              "key": "cvc",
+              "label": "CVC",
+              "value": "737"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cash-ticket",
+      "name": "Cash Ticket",
+      "entries": [
+        {
+          "id": "cash-ticket:4a4f05c0",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "0000 0000 0990 3188"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doku-wallet",
+      "name": "Doku Wallet",
+      "entries": [
+        {
+          "id": "doku-wallet:7c59a869",
+          "fields": [
+            {
+              "key": "doku-id",
+              "label": "Doku id",
+              "value": "1790586273"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "doKU**88"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "1234"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eps",
+      "name": "EPS",
+      "entries": [
+        {
+          "id": "eps:1a71d8c4",
+          "fields": [
+            {
+              "key": "bank-name",
+              "label": "Bank name",
+              "value": "PSA Bank Group"
+            },
+            {
+              "key": "issuer-id",
+              "label": "Issuer ID",
+              "value": "b631e29a-097e-4400-be52-762b6d772b38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gift-cards",
+      "name": "Gift cards",
+      "entries": [
+        {
+          "id": "gift-cards:7b5ecc03",
+          "fields": [
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Givex gift card"
+            },
+            {
+              "key": "number",
+              "label": "Number",
+              "value": "6036280000000000000"
+            },
+            {
+              "key": "security-code",
+              "label": "Security code",
+              "value": "ANY"
+            },
+            {
+              "key": "expiry-month-and-year",
+              "label": "Expiry month and year",
+              "value": "12 2222"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:5933c01f",
+          "fields": [
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Generic gift card"
+            },
+            {
+              "key": "number",
+              "label": "Number",
+              "value": "6364530000000000"
+            },
+            {
+              "key": "security-code",
+              "label": "Security code",
+              "value": "ANY"
+            },
+            {
+              "key": "expiry-month-and-year",
+              "label": "Expiry month and year",
+              "value": "12 2222"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:6371b225",
+          "fields": [
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "SVS gift card"
+            },
+            {
+              "key": "number",
+              "label": "Number",
+              "value": "6006490000000000"
+            },
+            {
+              "key": "security-code",
+              "label": "Security code",
+              "value": "ANY"
+            },
+            {
+              "key": "expiry-month-and-year",
+              "label": "Expiry month and year",
+              "value": "12 2222"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:9923060f",
+          "fields": [
+            {
+              "key": "type",
+              "label": "Type",
+              "value": "Fiserv (formerly ValueLink) gift card"
+            },
+            {
+              "key": "number",
+              "label": "Number",
+              "value": "7777182708544835"
+            },
+            {
+              "key": "security-code",
+              "label": "Security code",
+              "value": "ANY"
+            },
+            {
+              "key": "expiry-month-and-year",
+              "label": "Expiry month and year",
+              "value": "12 2222"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:1053293d",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Gall & Gall Card"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064365010000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:ecc24bbc",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Baby Gift Card"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064362200000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:eea7f1c3",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Gift Card"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6280501100000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:4307c2c3",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Kado Wereld"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064362510000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:bdae9e99",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Entertainment Card"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064361100000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:e4529031",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Plastix"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "4010100000000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:a980f4d8",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Webshop Giftcard"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064362070000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:fc476d8f",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "Leasure Giftcard"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064362280000000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "73737"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:8b184770",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "VVV Giftcard"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064364295385017427"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "737373"
+            }
+          ]
+        },
+        {
+          "id": "gift-cards:3a220f9c",
+          "context": "Intersolve test gift cards",
+          "fields": [
+            {
+              "key": "card-type",
+              "label": "Card Type",
+              "value": "GiftForYou (Bloemen)"
+            },
+            {
+              "key": "card-holder-name",
+              "label": "Card Holder Name",
+              "value": "Any"
+            },
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "6064364710330000000"
+            },
+            {
+              "key": "pin",
+              "label": "PIN",
+              "value": "737373"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ideal",
+      "name": "iDEAL",
+      "entries": [
+        {
+          "id": "ideal:6e3e5ddd",
+          "context": "Testing on the Test environment",
+          "fields": [
+            {
+              "key": "test-simulation",
+              "label": "Test simulation",
+              "value": "Success"
+            },
+            {
+              "key": "resultcode-produced",
+              "label": "resultCode produced",
+              "value": "Authorised"
+            }
+          ]
+        },
+        {
+          "id": "ideal:174e8681",
+          "context": "Testing on the Test environment",
+          "fields": [
+            {
+              "key": "test-simulation",
+              "label": "Test simulation",
+              "value": "Cancellation"
+            },
+            {
+              "key": "resultcode-produced",
+              "label": "resultCode produced",
+              "value": "Canceled"
+            }
+          ]
+        },
+        {
+          "id": "ideal:825c38ee",
+          "context": "Testing on the Test environment",
+          "fields": [
+            {
+              "key": "test-simulation",
+              "label": "Test simulation",
+              "value": "Cancellation before login"
+            },
+            {
+              "key": "resultcode-produced",
+              "label": "resultCode produced",
+              "value": "Canceled"
+            }
+          ]
+        },
+        {
+          "id": "ideal:cf360a8d",
+          "context": "Testing on the Test environment",
+          "fields": [
+            {
+              "key": "test-simulation",
+              "label": "Test simulation",
+              "value": "Expiration"
+            },
+            {
+              "key": "resultcode-produced",
+              "label": "resultCode produced",
+              "value": "Pending or Received"
+            }
+          ]
+        },
+        {
+          "id": "ideal:33791070",
+          "context": "Testing on the Test environment",
+          "fields": [
+            {
+              "key": "test-simulation",
+              "label": "Test simulation",
+              "value": "Failure"
+            },
+            {
+              "key": "resultcode-produced",
+              "label": "resultCode produced",
+              "value": "Refused"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oney-3x4x",
+      "name": "Oney 3x 4x",
+      "entries": [
+        {
+          "id": "oney-3x4x:a2f15cba",
+          "context": "France",
+          "fields": [
+            {
+              "key": "test-card-number",
+              "label": "Test card number",
+              "value": "4970 1015 5874 4789"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "Any date less than 3 years from now"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "Any value"
+            }
+          ]
+        },
+        {
+          "id": "oney-3x4x:473c1d84",
+          "context": "France",
+          "fields": [
+            {
+              "key": "test-card-number",
+              "label": "Test card number",
+              "value": "4970 1090 4680 2374"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "Any date less than 3 years from now"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "Any value"
+            }
+          ]
+        },
+        {
+          "id": "oney-3x4x:8f1c7560",
+          "context": "France",
+          "fields": [
+            {
+              "key": "test-card-number",
+              "label": "Test card number",
+              "value": "4970 1090 0325 6200"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "Any date less than 3 years from now"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "Any value"
+            }
+          ]
+        },
+        {
+          "id": "oney-3x4x:390a24eb",
+          "context": "Spain",
+          "fields": [
+            {
+              "key": "test-card-number",
+              "label": "Test card number",
+              "value": "4907 2720 1107 2841"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "Any date less than 3 years from now"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "Any value"
+            }
+          ]
+        },
+        {
+          "id": "oney-3x4x:ee207c3a",
+          "context": "Spain",
+          "fields": [
+            {
+              "key": "test-card-number",
+              "label": "Test card number",
+              "value": "5410 0800 0888 8005"
+            },
+            {
+              "key": "expiry-date",
+              "label": "Expiry date",
+              "value": "Any date less than 3 years from now"
+            },
+            {
+              "key": "cvv",
+              "label": "CVV",
+              "value": "Any value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paybybank",
+      "name": "Pay by Bank (Europe)",
+      "entries": [
+        {
+          "id": "paybybank:b4ec641e",
+          "context": "UK",
+          "fields": [
+            {
+              "key": "bank-name",
+              "label": "Bank name",
+              "value": "Tink Demo Bank"
+            },
+            {
+              "key": "issuer-id",
+              "label": "Issuer ID",
+              "value": "uk-demobank-open-banking-handoff"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:4b39f976",
+          "context": "UK",
+          "fields": [
+            {
+              "key": "bank-name",
+              "label": "Bank name",
+              "value": "Tink Demo Bank"
+            },
+            {
+              "key": "issuer-id",
+              "label": "Issuer ID",
+              "value": "uk-demobank-open-banking-redirect"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:7dc01202",
+          "context": "UK",
+          "fields": [
+            {
+              "key": "bank-name",
+              "label": "Bank name",
+              "value": "Tink Demo Bank"
+            },
+            {
+              "key": "issuer-id",
+              "label": "Issuer ID",
+              "value": "uk-demobank-open-banking-redirect-aispis"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:69d88ef3",
+          "context": "UK",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Approved"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u83646180"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "rlf446"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:f22b0235",
+          "context": "UK",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Authentication error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u92721594"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "nbs589"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:75119ccf",
+          "context": "UK",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Temporary error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u91902655"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "jtx720"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:f9a50c4c",
+          "context": "Germany",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Approved"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u83188312"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "zhx571"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:d3e10f95",
+          "context": "Germany",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Authentication error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u92721594"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "nbs589"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:93d31784",
+          "context": "Germany",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Temporary error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u91902655"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "jtx720"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:e849cf04",
+          "context": "France",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Approved"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u77894411"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "mzw990"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:ec436320",
+          "context": "France",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Authentication error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u92721594"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "nbs589"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:15ac529b",
+          "context": "France",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Temporary error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u91902655"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "jtx720"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:2da47507",
+          "context": "Finland",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Approved"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u06516046"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "kam413"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:13c001a9",
+          "context": "Finland",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Authentication error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u92721594"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "nbs589"
+            }
+          ]
+        },
+        {
+          "id": "paybybank:6ae6123f",
+          "context": "Finland",
+          "fields": [
+            {
+              "key": "scenario",
+              "label": "Scenario",
+              "value": "Temporary error"
+            },
+            {
+              "key": "username",
+              "label": "Username",
+              "value": "u91902655"
+            },
+            {
+              "key": "password",
+              "label": "Password",
+              "value": "jtx720"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paysafecard",
+      "name": "PaySafeCard",
+      "entries": [
+        {
+          "id": "paysafecard:67142391",
+          "fields": [
+            {
+              "key": "card-number",
+              "label": "Card Number",
+              "value": "0000 0000 0990 3417"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sepa-direct-debit",
+      "name": "SEPA Direct Debit",
+      "entries": [
+        {
+          "id": "sepa-direct-debit:738e4e51",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "A. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL13TEST0123456789"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:d1a8dad1",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "B. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL36TEST0236169114"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:3b4a5c3a",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "C. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL26TEST0336169116"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:da89865b",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "D. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL16TEST0436169118"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:92f070ba",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "E. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL81TEST0536169128"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:71b82215",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "F. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL27TEST0636169146"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:99b48371",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "G. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL39TEST0736169237"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:7c0e80c2",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "H. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL82TEST0836169255"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:6c33c5c6",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "I. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL72TEST0936169257"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:7bf05c35",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "J. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL46TEST0136169112"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:6a438e76",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "K. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL70TEST0736160337"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:ede32b49",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "L. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL18TEST0736162437"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:5814aff6",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "M. Klaassen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NL92TEST0736163433"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:1fafb8aa",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "A. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE87123456781234567890"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:31eac110",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "B. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE92123456789876543210"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:86604794",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "C. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE14123456780023456789"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:882ef4c1",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "D. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE36444488881234567890"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:c3eb1133",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "E. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE41444488889876543210"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:f183bde7",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "F. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE60444488880023456789"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:12bba8fe",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "G. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE89888888881234567890"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:0bda129d",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "H. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE94888888889876543210"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:26a1e27d",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "I. Schneider"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DE16888888880023456789"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DE"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:c136b372",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "A. Pacini"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "IT60X0542811101000000123456"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "IT"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:4cbf6165",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "A. Grand"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "FR1420041010050500013M02606"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "FR"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:a0e2d7a7",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "A. Martin"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "ES9121000418450200051332"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "ES"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:2d5f1171",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "W. Hurth"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "AT151234512345678901"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "AT"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:6e6acdf2",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "H. Gasser"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "CH4912345123456789012"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "CH"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:dbf7c3db",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "R. Paulsen"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "DK8612341234567890"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "DK"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:3ba4392a",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "B. Dalby"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "NO6012341234561"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "NO"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:f98cbe38",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "A. Bak"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "PL20123123411234567890123456"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "PL"
+            }
+          ]
+        },
+        {
+          "id": "sepa-direct-debit:34372b0c",
+          "fields": [
+            {
+              "key": "account-name",
+              "label": "Account Name",
+              "value": "A. Andersson"
+            },
+            {
+              "key": "iban",
+              "label": "IBAN",
+              "value": "SE9412312345678901234561"
+            },
+            {
+              "key": "country-region",
+              "label": "Country/region",
+              "value": "SE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upi",
+      "name": "UPI",
+      "entries": [
+        {
+          "id": "upi:240212da",
+          "fields": [
+            {
+              "key": "virtual-payment-address",
+              "label": "Virtual payment address",
+              "value": "testvpa@icici"
+            }
+          ]
+        },
+        {
+          "id": "upi:c8c3726d",
+          "fields": [
+            {
+              "key": "virtual-payment-address",
+              "label": "Virtual payment address",
+              "value": "billdesk@upi"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

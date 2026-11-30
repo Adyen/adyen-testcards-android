@@ -1,0 +1,20 @@
+{
+  "paymentMethods": [
+    {
+      "id": "upi",
+      "name": "UPI",
+      "entries": [
+        {
+          "fields": [
+            { "key": "virtual-payment-address", "label": "Virtual payment address", "value": "testvpa@icici" }
+          ]
+        },
+        {
+          "fields": [
+            { "key": "virtual-payment-address", "label": "Virtual payment address", "value": "billdesk@upi" }
+          ]
+        }
+      ]
+    }
+  ]
+}
