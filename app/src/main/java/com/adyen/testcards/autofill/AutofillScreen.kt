@@ -28,10 +28,7 @@ import com.adyen.testcards.R
 import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.creditCardSection
 import com.adyen.testcards.ui.favoritesSection
-import com.adyen.testcards.ui.giftCardSection
-import com.adyen.testcards.ui.ibanSection
-import com.adyen.testcards.ui.upiSection
-import com.adyen.testcards.ui.usernamePasswordSection
+import com.adyen.testcards.ui.paymentMethodSection
 
 @Composable
 internal fun AutofillScreen(
@@ -98,10 +95,7 @@ private fun AutofillContent(
         if (paymentMethods.hasFavorites()) {
             favoritesSection(
                 paymentMethods.favoriteCreditCards,
-                paymentMethods.favoriteGiftCards,
-                paymentMethods.favoriteIBANs,
-                paymentMethods.favoriteUPIs,
-                paymentMethods.favoriteUsernamePasswords,
+                paymentMethods.favoriteEntries,
                 onFavoriteClick,
                 onPaymentMethodClick,
             )
@@ -111,20 +105,8 @@ private fun AutofillContent(
             creditCardSection(paymentMethods.creditCards, onFavoriteClick, onPaymentMethodClick)
         }
 
-        if (paymentMethods.giftCards.isNotEmpty()) {
-            giftCardSection(paymentMethods.giftCards, onFavoriteClick, onPaymentMethodClick)
-        }
-
-        if (paymentMethods.ibans.isNotEmpty()) {
-            ibanSection(paymentMethods.ibans, onFavoriteClick, onPaymentMethodClick)
-        }
-
-        if (paymentMethods.upis.isNotEmpty()) {
-            upiSection(paymentMethods.upis, onFavoriteClick, onPaymentMethodClick)
-        }
-
-        if (paymentMethods.usernamePasswords.isNotEmpty()) {
-            usernamePasswordSection(paymentMethods.usernamePasswords, onFavoriteClick, onPaymentMethodClick)
+        paymentMethods.paymentMethods.forEach { paymentMethod ->
+            paymentMethodSection(paymentMethod, onFavoriteClick, onPaymentMethodClick)
         }
     }
 }

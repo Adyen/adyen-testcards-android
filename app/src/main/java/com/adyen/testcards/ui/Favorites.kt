@@ -16,17 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.adyen.testcards.domain.CreditCard
-import com.adyen.testcards.domain.GiftCard
-import com.adyen.testcards.domain.IBAN
-import com.adyen.testcards.domain.UPI
-import com.adyen.testcards.domain.UsernamePassword
+import com.adyen.testcards.domain.PaymentMethodEntry
 
 fun LazyListScope.favoritesSection(
     creditCards: List<CreditCard>,
-    giftCards: List<GiftCard>,
-    ibans: List<IBAN>,
-    upis: List<UPI>,
-    usernamePasswords: List<UsernamePassword>,
+    entries: List<PaymentMethodEntry>,
     onFavoriteClick: (Any, Boolean) -> Unit,
     onItemClick: ((Any) -> Unit)? = null,
 ) {
@@ -63,56 +57,14 @@ fun LazyListScope.favoritesSection(
         )
     }
 
-    items(giftCards, key = { "fav" + it.number }) {
+    items(entries, key = { "fav" + it.id }) { entry ->
         HorizontalDivider(
             modifier = Modifier
                 .animateItem()
                 .padding(16.dp, 0.dp),
         )
-        GiftCard(
-            giftCard = it,
-            onFavoriteClick = onFavoriteClick,
-            onClick = onItemClick,
-            modifier = Modifier.animateItem(),
-        )
-    }
-
-    items(ibans, key = { "fav" + it.iban }) { iban ->
-        HorizontalDivider(
-            modifier = Modifier
-                .animateItem()
-                .padding(16.dp, 0.dp),
-        )
-        IBAN(
-            iban = iban,
-            onFavoriteClick = onFavoriteClick,
-            onClick = onItemClick,
-            modifier = Modifier.animateItem(),
-        )
-    }
-
-    items(upis, key = { "fav" + it.virtualPaymentAddress }) { item ->
-        HorizontalDivider(
-            modifier = Modifier
-                .animateItem()
-                .padding(16.dp, 0.dp),
-        )
-        UPI(
-            upi = item,
-            onFavoriteClick = onFavoriteClick,
-            onClick = onItemClick,
-            modifier = Modifier.animateItem(),
-        )
-    }
-
-    items(usernamePasswords, key = { "fav" + it.username + it.type }) { item ->
-        HorizontalDivider(
-            modifier = Modifier
-                .animateItem()
-                .padding(16.dp, 0.dp),
-        )
-        UsernamePassword(
-            data = item,
+        PaymentMethodEntry(
+            entry = entry,
             onFavoriteClick = onFavoriteClick,
             onClick = onItemClick,
             modifier = Modifier.animateItem(),

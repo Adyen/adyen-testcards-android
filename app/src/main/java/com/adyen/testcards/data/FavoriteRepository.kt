@@ -14,21 +14,9 @@ internal interface FavoriteRepository {
 
     suspend fun removeCreditCard(id: String)
 
-    suspend fun storeGiftCard(id: String)
+    suspend fun storePaymentMethodEntry(id: String)
 
-    suspend fun removeGiftCard(id: String)
-
-    suspend fun storeIBAN(id: String)
-
-    suspend fun removeIBAN(id: String)
-
-    suspend fun storeUPI(id: String)
-
-    suspend fun removeUPI(id: String)
-
-    suspend fun storeUsernamePassword(id: String)
-
-    suspend fun removeUsernamePassword(id: String)
+    suspend fun removePaymentMethodEntry(id: String)
 }
 
 @Singleton
@@ -40,10 +28,7 @@ internal class DefaultFavoriteRepository @Inject constructor(
         .map {
             FavoriteData(
                 creditCards = it.creditCardsList.toSet(),
-                giftCards = it.giftCardsList.toSet(),
-                ibans = it.ibansList.toSet(),
-                upis = it.upisList.toSet(),
-                usernamePasswords = it.usernamePasswordsList.toSet(),
+                paymentMethodEntries = it.paymentMethodEntriesList.toSet(),
             )
         }
 
@@ -65,74 +50,20 @@ internal class DefaultFavoriteRepository @Inject constructor(
         }
     }
 
-    override suspend fun storeGiftCard(id: String) {
+    override suspend fun storePaymentMethodEntry(id: String) {
         favoritesDataStore.updateData { preferences ->
             preferences.toBuilder()
-                .addGiftCards(id)
+                .addPaymentMethodEntries(id)
                 .build()
         }
     }
 
-    override suspend fun removeGiftCard(id: String) {
+    override suspend fun removePaymentMethodEntry(id: String) {
         favoritesDataStore.updateData { preferences ->
-            val filtered = preferences.giftCardsList.filterNot { it == id }
+            val filtered = preferences.paymentMethodEntriesList.filterNot { it == id }
             preferences.toBuilder()
-                .clearGiftCards()
-                .addAllGiftCards(filtered)
-                .build()
-        }
-    }
-
-    override suspend fun storeIBAN(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            preferences.toBuilder()
-                .addIbans(id)
-                .build()
-        }
-    }
-
-    override suspend fun removeIBAN(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            val filtered = preferences.ibansList.filterNot { it == id }
-            preferences.toBuilder()
-                .clearIbans()
-                .addAllIbans(filtered)
-                .build()
-        }
-    }
-
-    override suspend fun storeUPI(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            preferences.toBuilder()
-                .addUpis(id)
-                .build()
-        }
-    }
-
-    override suspend fun removeUPI(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            val filtered = preferences.upisList.filterNot { it == id }
-            preferences.toBuilder()
-                .clearUpis()
-                .addAllUpis(filtered)
-                .build()
-        }
-    }
-
-    override suspend fun storeUsernamePassword(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            preferences.toBuilder()
-                .addUsernamePasswords(id)
-                .build()
-        }
-    }
-
-    override suspend fun removeUsernamePassword(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            val filtered = preferences.usernamePasswordsList.filterNot { it == id }
-            preferences.toBuilder()
-                .clearUsernamePasswords()
-                .addAllUsernamePasswords(filtered)
+                .clearPaymentMethodEntries()
+                .addAllPaymentMethodEntries(filtered)
                 .build()
         }
     }

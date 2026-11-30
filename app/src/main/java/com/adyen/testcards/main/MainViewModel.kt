@@ -35,7 +35,7 @@ internal class MainViewModel @Inject constructor(
     private val searchResults: MutableStateFlow<CombinedPaymentMethods?> = MutableStateFlow(null)
 
     private val paymentMethodFlow = getPaymentMethodsUseCase.getPaymentMethods()
-        .onEach { setLoadingState(false) }
+        .onEach { viewModelState.update { it.copy(isLoading = false) } }
 
     val uiState: StateFlow<MainUIState> = combine(
         viewModelState,
@@ -51,9 +51,8 @@ internal class MainViewModel @Inject constructor(
                     viewModelState.copy(paymentMethods = it)
                 },
                 onFailure = {
-                    val errorMessage = "Failed to fetch payment methods."
-                    Log.e("MainViewModel", errorMessage, it)
-                    viewModelState.copy(errorMessages = listOf(errorMessage))
+                    Log.e("MainViewModel", "Failed to load payment methods.", it)
+                    viewModelState.copy(hasError = true)
                 },
             )
         }
@@ -65,27 +64,7 @@ internal class MainViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            getPaymentMethodsUseCase.refresh()
-        }
-    }
-
-    private fun setLoadingState(isLoading: Boolean) {
-        viewModelState.update {
-            it.copy(isLoading = isLoading)
-        }
-    }
-
-    fun onRefresh() {
-        setLoadingState(true)
-        viewModelScope.launch {
-            getPaymentMethodsUseCase.refresh()
-        }
-    }
-
-    fun onErrorDismiss(errorMessage: String) {
-        viewModelState.update { currentState ->
-            val newErrorMessages = currentState.errorMessages.filterNot { it == errorMessage }
-            currentState.copy(errorMessages = newErrorMessages)
+            getPaymentMethodsUseCase.load()
         }
     }
 
@@ -95,19 +74,8 @@ internal class MainViewModel @Inject constructor(
             searchResults.update {
                 if (query.isNotBlank()) {
                     CombinedPaymentMethods(
-                        favoriteCreditCards = emptyList(),
-                        favoriteGiftCards = emptyList(),
-                        favoriteIBANs = emptyList(),
-                        favoriteUPIs = emptyList(),
-                        favoriteUsernamePasswords = emptyList(),
                         creditCards = searchUseCase.searchCreditCards(query, backupPaymentMethods.creditCards),
-                        giftCards = searchUseCase.searchGiftCards(query, backupPaymentMethods.giftCards),
-                        ibans = searchUseCase.searchIBANs(query, backupPaymentMethods.ibans),
-                        upis = searchUseCase.searchUPIs(query, backupPaymentMethods.upis),
-                        usernamePasswords = searchUseCase.searchUsernamePasswords(
-                            query,
-                            backupPaymentMethods.usernamePasswords,
-                        ),
+                        paymentMethods = searchUseCase.searchPaymentMethods(query, backupPaymentMethods.paymentMethods),
                     )
                 } else {
                     null
@@ -130,27 +98,24 @@ internal class MainViewModel @Inject constructor(
 private data class MainViewModelState(
     val isLoading: Boolean = false,
     val query: String = "",
-    val errorMessages: List<String> = emptyList(),
+    val hasError: Boolean = false,
     val paymentMethods: CombinedPaymentMethods = CombinedPaymentMethods(),
 ) {
 
     fun toUIState() = when {
-        errorMessages.isNotEmpty() && paymentMethods.isEmpty() -> MainUIState.Error(
+        hasError -> MainUIState.Error(
             isLoading = isLoading,
             query = query,
-            errorMessages = errorMessages,
         )
 
         paymentMethods.isEmpty() -> MainUIState.Empty(
             isLoading = isLoading,
             query = query,
-            errorMessages = errorMessages,
         )
 
         else -> MainUIState.Content(
             isLoading = isLoading,
             query = query,
-            errorMessages = errorMessages,
             paymentMethods = paymentMethods,
         )
     }

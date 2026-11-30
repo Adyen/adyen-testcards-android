@@ -21,19 +21,13 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,23 +43,16 @@ import com.adyen.testcards.R
 import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.creditCardSection
 import com.adyen.testcards.ui.favoritesSection
-import com.adyen.testcards.ui.giftCardSection
-import com.adyen.testcards.ui.ibanSection
-import com.adyen.testcards.ui.upiSection
-import com.adyen.testcards.ui.usernamePasswordSection
+import com.adyen.testcards.ui.paymentMethodSection
 
 @Composable
 internal fun MainScreen(
-    snackBarHostState: SnackbarHostState = remember { SnackbarHostState() },
     mainViewModel: MainViewModel = viewModel(),
 ) {
     val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
 
     MainScreen(
         uiState = uiState,
-        snackBarHostState = snackBarHostState,
-        onRefresh = mainViewModel::onRefresh,
-        onErrorDismiss = mainViewModel::onErrorDismiss,
         onQueryChange = mainViewModel::onQueryChange,
         onFavoriteClick = mainViewModel::onFavoriteClick,
     )
@@ -74,9 +61,6 @@ internal fun MainScreen(
 @Composable
 private fun MainScreen(
     uiState: MainUIState,
-    snackBarHostState: SnackbarHostState,
-    onRefresh: () -> Unit,
-    onErrorDismiss: (String) -> Unit,
     onQueryChange: (String) -> Unit,
     onFavoriteClick: (Any, Boolean) -> Unit,
 ) {
@@ -96,39 +80,18 @@ private fun MainScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackBarHostState) },
         containerColor = MaterialTheme.colorScheme.surface,
     ) { innerPadding ->
-        PullToRefreshBox(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
-            isRefreshing = remember(uiState) { uiState.isLoading },
-            onRefresh = onRefresh,
         ) {
             when (uiState) {
                 is MainUIState.Content -> MainContent(uiState, onFavoriteClick)
-                is MainUIState.Empty -> MainEmpty()
+                is MainUIState.Empty -> if (!uiState.isLoading) MainEmpty()
                 is MainUIState.Error -> MainError()
             }
-        }
-    }
-
-    if (uiState.errorMessages.isNotEmpty()) {
-        val errorMessage = remember(uiState) { uiState.errorMessages.first() }
-        val onRefreshState by rememberUpdatedState(onRefresh)
-        val onErrorDismissState by rememberUpdatedState(onErrorDismiss)
-
-        LaunchedEffect(errorMessage, snackBarHostState) {
-            val snackBarResult = snackBarHostState.showSnackbar(
-                message = errorMessage,
-                actionLabel = "Retry",
-                duration = SnackbarDuration.Short,
-            )
-            if (snackBarResult == SnackbarResult.ActionPerformed) {
-                onRefreshState()
-            }
-            onErrorDismissState(errorMessage)
         }
     }
 
@@ -177,10 +140,7 @@ private fun MainContent(
         if (paymentMethods.hasFavorites()) {
             favoritesSection(
                 paymentMethods.favoriteCreditCards,
-                paymentMethods.favoriteGiftCards,
-                paymentMethods.favoriteIBANs,
-                paymentMethods.favoriteUPIs,
-                paymentMethods.favoriteUsernamePasswords,
+                paymentMethods.favoriteEntries,
                 onFavoriteClick,
             )
         }
@@ -189,20 +149,8 @@ private fun MainContent(
             creditCardSection(paymentMethods.creditCards, onFavoriteClick)
         }
 
-        if (paymentMethods.giftCards.isNotEmpty()) {
-            giftCardSection(paymentMethods.giftCards, onFavoriteClick)
-        }
-
-        if (paymentMethods.ibans.isNotEmpty()) {
-            ibanSection(paymentMethods.ibans, onFavoriteClick)
-        }
-
-        if (paymentMethods.upis.isNotEmpty()) {
-            upiSection(paymentMethods.upis, onFavoriteClick)
-        }
-
-        if (paymentMethods.usernamePasswords.isNotEmpty()) {
-            usernamePasswordSection(paymentMethods.usernamePasswords, onFavoriteClick)
+        paymentMethods.paymentMethods.forEach { paymentMethod ->
+            paymentMethodSection(paymentMethod, onFavoriteClick)
         }
 
         item {
@@ -239,7 +187,7 @@ private fun MainEmpty() {
             Spacer(Modifier.padding(32.dp))
             Text("No content!", style = MaterialTheme.typography.titleLarge)
             Text(
-                text = "Improve your search query or try pulling to refresh the content.",
+                text = "Try improving your search query.",
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(16.dp, 8.dp),
             )
@@ -276,7 +224,7 @@ private fun MainError() {
             Spacer(Modifier.padding(32.dp))
             Text("Error!", style = MaterialTheme.typography.titleLarge)
             Text(
-                text = "Try pulling to refresh the content.",
+                text = "Whoops, something went wrong...",
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(16.dp, 8.dp),
             )

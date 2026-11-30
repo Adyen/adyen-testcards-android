@@ -12,10 +12,7 @@ internal class CreateDatasetUseCase @Inject constructor() {
 
     fun createDataset(input: Any, parsedStructure: ParsedStructure): Dataset = when (input) {
         is CreditCard -> createCreditCardDataset(input, parsedStructure)
-        is GiftCard -> createGiftCardDataset(input, parsedStructure)
-        is IBAN -> createIBANDataset(input, parsedStructure)
-        is UPI -> createUPIDataset(input, parsedStructure)
-        is UsernamePassword -> createUsernamePasswordDataset(input, parsedStructure)
+        is PaymentMethodEntry -> createPaymentMethodEntryDataset(input, parsedStructure)
         else -> error("Unknown input: $input")
     }
 
@@ -37,58 +34,24 @@ internal class CreateDatasetUseCase @Inject constructor() {
         return datasetBuilder.build()
     }
 
-    private fun createGiftCardDataset(card: GiftCard, parsedStructure: ParsedStructure): Dataset {
+    private fun createPaymentMethodEntryDataset(entry: PaymentMethodEntry, parsedStructure: ParsedStructure): Dataset {
         val datasetBuilder = Dataset.Builder()
 
-        with(parsedStructure) {
-            giftCardNumberId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(card.number.replaceSpaces()))
-            }
-            giftCardPinId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(card.securityCode))
-            }
+        AutofillFieldMapping.values(entry, AutofillTarget.entries.toSet()).forEach { (target, value) ->
+            val autofillId = parsedStructure.autofillIdFor(target) ?: return@forEach
+            val text = if (target == AutofillTarget.GIFT_CARD_NUMBER) value.replaceSpaces() else value
+            datasetBuilder.setValueCompat(autofillId, AutofillValue.forText(text))
         }
 
         return datasetBuilder.build()
     }
 
-    private fun createIBANDataset(iban: IBAN, parsedStructure: ParsedStructure): Dataset {
-        val datasetBuilder = Dataset.Builder()
-
-        with(parsedStructure) {
-            ibanId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(iban.iban.replaceSpaces()))
-            }
-        }
-
-        return datasetBuilder.build()
-    }
-
-    private fun createUPIDataset(upi: UPI, parsedStructure: ParsedStructure): Dataset {
-        val datasetBuilder = Dataset.Builder()
-
-        with(parsedStructure) {
-            upiVpaId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(upi.virtualPaymentAddress))
-            }
-        }
-
-        return datasetBuilder.build()
-    }
-
-    private fun createUsernamePasswordDataset(data: UsernamePassword, parsedStructure: ParsedStructure): Dataset {
-        val datasetBuilder = Dataset.Builder()
-
-        with(parsedStructure) {
-            usernameId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(data.username))
-            }
-            passwordId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(data.password))
-            }
-        }
-
-        return datasetBuilder.build()
+    private fun ParsedStructure.autofillIdFor(target: AutofillTarget): AutofillId? = when (target) {
+        AutofillTarget.GIFT_CARD_NUMBER -> giftCardNumberId
+        AutofillTarget.GIFT_CARD_PIN -> giftCardPinId
+        AutofillTarget.UPI_VPA -> upiVpaId
+        AutofillTarget.USERNAME -> usernameId
+        AutofillTarget.PASSWORD -> passwordId
     }
 
     private fun Dataset.Builder.setValueCompat(

@@ -15,6 +15,7 @@ class DefaultPaymentMethodRepositoryTest {
         assertTrue(testData.cardGroups.isNotEmpty())
         assertTrue(testData.paymentMethods.isNotEmpty())
         assertTrue(testData.cardGroups.all { it.items.isNotEmpty() })
+        assertTrue(testData.paymentMethods.all { it.entries.isNotEmpty() })
     }
 
     @Test
@@ -24,41 +25,17 @@ class DefaultPaymentMethodRepositoryTest {
     }
 
     @Test
-    fun `maps gift cards from both gift card tables`() = runBlocking {
-        val giftCards = repository.getGiftCards()
-        assertTrue(giftCards.any { it.number == "6036280000000000000" && it.type == "Givex gift card" })
-        assertTrue(giftCards.any { it.number == "6064365010000000000" && it.securityCode == "73737" })
+    fun `maps payment methods`() = runBlocking {
+        val bacs = repository.getPaymentMethods().single { it.id == "bacs" }.toDomain()
+        val entry = bacs.entries.single()
+        assertEquals("BACS", entry.methodName)
+        assertEquals("bacs", entry.methodId)
+        assertEquals(listOf("David Archer", "40308669", "560036"), entry.fields.map { it.value })
     }
 
     @Test
-    fun `maps IBANs`() = runBlocking {
-        val iban = repository.getIBANs().first { it.iban == "NL13TEST0123456789" }
-        assertEquals("A. Klaassen", iban.holderName)
-        assertEquals("NL", iban.issuingCountry)
-    }
-
-    @Test
-    fun `maps UPIs from the manual overrides`() = runBlocking {
-        assertEquals(
-            listOf("testvpa@icici", "billdesk@upi"),
-            repository.getUPIs().map { it.virtualPaymentAddress },
-        )
-    }
-
-    @Test
-    fun `maps username passwords that the app shipped before`() = runBlocking {
-        val usernamePasswords = repository.getUsernamePasswords()
-        val alipay = usernamePasswords.single { it.username == "forex_1698906295803@alitest.com" }
-        assertEquals("111111", alipay.password)
-        assertEquals("a111111", usernamePasswords.single { it.username == "hkbuyer_9709@alitest.com" }.password)
-        listOf("u83646180", "u83188312", "u92721594", "u91902655").forEach { username ->
-            assertTrue(username, usernamePasswords.any { it.username == username })
-        }
-    }
-
-    @Test
-    fun `username password list keys are unique`() = runBlocking {
-        val keys = repository.getUsernamePasswords().map { it.username + it.type }
-        assertEquals(keys.size, keys.toSet().size)
+    fun `entry IDs are unique across payment methods`() = runBlocking {
+        val ids = repository.getPaymentMethods().flatMap { it.entries }.map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
     }
 }

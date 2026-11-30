@@ -10,6 +10,7 @@ import com.adyen.testcards.data.AssetTestDataSource
 import com.adyen.testcards.data.DefaultFavoriteRepository
 import com.adyen.testcards.data.DefaultPaymentMethodRepository
 import com.adyen.testcards.data.FavoriteRepository
+import com.adyen.testcards.data.LegacyFavoritesMigration
 import com.adyen.testcards.data.PaymentMethodRepository
 import com.adyen.testcards.data.StoredFavorites
 import com.adyen.testcards.data.StoredFavoritesSerializer
@@ -44,13 +45,17 @@ abstract class DataModule {
 
         @Singleton
         @Provides
-        internal fun provideFavoritesDataStore(@ApplicationContext context: Context): DataStore<StoredFavorites> =
+        internal fun provideFavoritesDataStore(
+            @ApplicationContext context: Context,
+            testDataSource: TestDataSource,
+        ): DataStore<StoredFavorites> =
             DataStoreFactory.create(
                 serializer = StoredFavoritesSerializer,
                 corruptionHandler = ReplaceFileCorruptionHandler { e ->
                     Log.e("DataModule", "", e)
                     StoredFavorites.getDefaultInstance()
                 },
+                migrations = listOf(LegacyFavoritesMigration(testDataSource)),
             ) {
                 context.dataStoreFile("stored_favorites.pb")
             }

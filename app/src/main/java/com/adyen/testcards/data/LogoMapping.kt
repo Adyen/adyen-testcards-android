@@ -1,5 +1,6 @@
 package com.adyen.testcards.data
 
+import androidx.annotation.DrawableRes
 import com.adyen.testcards.R
 
 internal object LogoMapping {
@@ -18,5 +19,14 @@ internal object LogoMapping {
         "visa" -> R.drawable.ic_pm_visa
         "vpay" -> R.drawable.ic_pm_vpay
         else -> null
+    }
+
+    @DrawableRes
+    fun getPaymentMethodIcon(paymentMethodId: String): Int = when (paymentMethodId) {
+        "gift-cards" -> R.drawable.ic_pm_gift_card
+        "upi" -> R.drawable.ic_pm_upi
+        "ach", "bacs", "blik", "boleto", "eps", "ideal", "paybybank", "sepa-direct-debit" -> R.drawable.ic_pm_bank
+        "alipay", "alipay-hong-kong", "doku-wallet" -> R.drawable.ic_pm_wallet
+        else -> R.drawable.ic_pm_card
     }
 }
