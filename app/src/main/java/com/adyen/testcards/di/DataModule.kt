@@ -6,13 +6,14 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.dataStoreFile
+import com.adyen.testcards.data.AssetTestDataSource
 import com.adyen.testcards.data.DefaultFavoriteRepository
 import com.adyen.testcards.data.DefaultPaymentMethodRepository
 import com.adyen.testcards.data.FavoriteRepository
 import com.adyen.testcards.data.PaymentMethodRepository
-import com.adyen.testcards.data.PaymentMethodService
 import com.adyen.testcards.data.StoredFavorites
 import com.adyen.testcards.data.StoredFavoritesSerializer
+import com.adyen.testcards.data.TestDataSource
 import com.squareup.moshi.Moshi
 import dagger.Binds
 import dagger.Module
@@ -20,9 +21,6 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import retrofit2.Retrofit
-import retrofit2.converter.moshi.MoshiConverterFactory
-import retrofit2.create
 import javax.inject.Singleton
 
 @Module
@@ -35,21 +33,14 @@ abstract class DataModule {
     @Binds
     internal abstract fun bindFavoriteRepository(default: DefaultFavoriteRepository): FavoriteRepository
 
+    @Binds
+    internal abstract fun bindTestDataSource(default: AssetTestDataSource): TestDataSource
+
     companion object {
 
         @Singleton
         @Provides
         internal fun provideMoshi(): Moshi = Moshi.Builder().build()
-
-        @Singleton
-        @Provides
-        internal fun provideRetrofit(moshi: Moshi): Retrofit = Retrofit.Builder()
-            .baseUrl("https://raw.githubusercontent.com/adyen-examples/adyen-testcards-extension/")
-            .addConverterFactory(MoshiConverterFactory.create(moshi))
-            .build()
-
-        @Provides
-        internal fun providePaymentMethodService(retrofit: Retrofit): PaymentMethodService = retrofit.create()
 
         @Singleton
         @Provides
