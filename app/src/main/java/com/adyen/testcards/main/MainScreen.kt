@@ -28,7 +28,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -106,10 +105,11 @@ private fun MainScreen(
     }
 
     val currentContext = LocalContext.current
-    var shouldShowDialog by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
+    // Checked once when entering the screen. This is synchronous, so it doesn't need a coroutine and the dialog shows in
+    // the first frame.
+    var shouldShowDialog by remember {
         val autofillManager = currentContext.getSystemService(AutofillManager::class.java)
-        shouldShowDialog = autofillManager.isAutofillSupported && !autofillManager.hasEnabledAutofillServices()
+        mutableStateOf(autofillManager.isAutofillSupported && !autofillManager.hasEnabledAutofillServices())
     }
 
     if (shouldShowDialog) {
