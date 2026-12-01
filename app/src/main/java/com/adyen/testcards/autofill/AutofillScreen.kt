@@ -3,10 +3,8 @@ package com.adyen.testcards.autofill
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -22,10 +20,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.EmptyState
 import com.adyen.testcards.ui.ErrorState
-import com.adyen.testcards.ui.creditCardSection
+import com.adyen.testcards.ui.PaymentMethodList
 import com.adyen.testcards.ui.fadeThrough
-import com.adyen.testcards.ui.favoritesSection
-import com.adyen.testcards.ui.paymentMethodSection
 
 @Composable
 internal fun AutofillScreen(
@@ -94,27 +90,11 @@ private fun AutofillContent(
     onFavoriteClick: (Any, Boolean) -> Unit,
     onPaymentMethodClick: (Any) -> Unit,
 ) {
-    LazyColumn(
+    PaymentMethodList(
+        paymentMethods = uiState.paymentMethods,
+        query = uiState.query,
+        onFavoriteClick = onFavoriteClick,
+        onItemClick = onPaymentMethodClick,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
-        modifier = Modifier.fillMaxSize(),
-    ) {
-        val paymentMethods = uiState.paymentMethods
-
-        if (paymentMethods.hasFavorites()) {
-            favoritesSection(
-                paymentMethods.favoriteCreditCards,
-                paymentMethods.favoriteEntries,
-                onFavoriteClick,
-                onPaymentMethodClick,
-            )
-        }
-
-        if (paymentMethods.creditCards.isNotEmpty()) {
-            creditCardSection(paymentMethods.creditCards, onFavoriteClick, onPaymentMethodClick)
-        }
-
-        paymentMethods.paymentMethods.forEach { paymentMethod ->
-            paymentMethodSection(paymentMethod, onFavoriteClick, onPaymentMethodClick)
-        }
-    }
+    )
 }

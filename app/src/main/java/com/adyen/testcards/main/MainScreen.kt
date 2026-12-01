@@ -4,17 +4,21 @@ import android.content.Intent
 import android.provider.Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE
 import android.view.autofill.AutofillManager
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
@@ -32,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,10 +45,8 @@ import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.AppVersion
 import com.adyen.testcards.ui.EmptyState
 import com.adyen.testcards.ui.ErrorState
-import com.adyen.testcards.ui.creditCardSection
+import com.adyen.testcards.ui.PaymentMethodList
 import com.adyen.testcards.ui.fadeThrough
-import com.adyen.testcards.ui.favoritesSection
-import com.adyen.testcards.ui.paymentMethodSection
 
 @Composable
 internal fun MainScreen(
@@ -71,6 +74,8 @@ private fun MainScreen(
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier
                     .fillMaxWidth()
+                    // The list scrolls behind the search bar, so the bar needs its own background.
+                    .background(MaterialTheme.colorScheme.surfaceContainer)
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
@@ -82,24 +87,20 @@ private fun MainScreen(
             }
         },
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        // Includes the keyboard, so the end of the list stays reachable while searching.
+        contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            // Keyed on the kind of state, so the list only fades when switching to or from the empty or error state.
-            AnimatedContent(
-                targetState = uiState,
-                contentKey = { it::class to it.isLoading },
-                transitionSpec = { fadeThrough() },
-                label = "main",
-            ) { state ->
-                when (state) {
-                    is MainUIState.Content -> MainContent(state, onFavoriteClick)
-                    is MainUIState.Empty -> if (!state.isLoading) MainEmpty(state.query)
-                    is MainUIState.Error -> MainError()
-                }
+        // Keyed on the kind of state, so the list only fades when switching to or from the empty or error state.
+        AnimatedContent(
+            targetState = uiState,
+            contentKey = { it::class to it.isLoading },
+            transitionSpec = { fadeThrough() },
+            label = "main",
+        ) { state ->
+            when (state) {
+                is MainUIState.Content -> MainContent(state, onFavoriteClick, innerPadding)
+                is MainUIState.Empty -> if (!state.isLoading) MainEmpty(state.query, innerPadding)
+                is MainUIState.Error -> MainError(innerPadding)
             }
         }
     }
@@ -142,29 +143,22 @@ private fun MainScreen(
 private fun MainContent(
     uiState: MainUIState.Content,
     onFavoriteClick: (Any, Boolean) -> Unit,
+    innerPadding: PaddingValues,
 ) {
-    LazyColumn(
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
-        modifier = Modifier.fillMaxSize(),
+    // The insets go into the content padding, so the list scrolls behind the system bars instead of being clipped.
+    val layoutDirection = LocalLayoutDirection.current
+    PaymentMethodList(
+        paymentMethods = uiState.paymentMethods,
+        query = uiState.query,
+        onFavoriteClick = onFavoriteClick,
+        contentPadding = PaddingValues(
+            start = innerPadding.calculateStartPadding(layoutDirection) + 16.dp,
+            top = innerPadding.calculateTopPadding(),
+            end = innerPadding.calculateEndPadding(layoutDirection) + 16.dp,
+            bottom = innerPadding.calculateBottomPadding() + 16.dp,
+        ),
+        modifier = Modifier.consumeWindowInsets(innerPadding),
     ) {
-        val paymentMethods = uiState.paymentMethods
-
-        if (paymentMethods.hasFavorites()) {
-            favoritesSection(
-                paymentMethods.favoriteCreditCards,
-                paymentMethods.favoriteEntries,
-                onFavoriteClick,
-            )
-        }
-
-        if (paymentMethods.creditCards.isNotEmpty()) {
-            creditCardSection(paymentMethods.creditCards, onFavoriteClick)
-        }
-
-        paymentMethods.paymentMethods.forEach { paymentMethod ->
-            paymentMethodSection(paymentMethod, onFavoriteClick)
-        }
-
         item {
             Box(
                 modifier = Modifier
@@ -179,8 +173,8 @@ private fun MainContent(
 }
 
 @Composable
-private fun MainEmpty(query: String) {
-    Box {
+private fun MainEmpty(query: String, innerPadding: PaddingValues) {
+    Box(Modifier.padding(innerPadding)) {
         EmptyState(query)
         AppVersion(
             Modifier
@@ -191,8 +185,8 @@ private fun MainEmpty(query: String) {
 }
 
 @Composable
-private fun MainError() {
-    Box {
+private fun MainError(innerPadding: PaddingValues) {
+    Box(Modifier.padding(innerPadding)) {
         ErrorState()
         AppVersion(
             Modifier
