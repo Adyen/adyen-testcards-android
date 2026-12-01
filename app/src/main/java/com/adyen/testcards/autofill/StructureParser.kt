@@ -14,7 +14,8 @@ internal class StructureParser {
 
         for (i in 0 until structure.windowNodeCount) {
             val node = structure.getWindowNodeAt(i)
-            val applicationId = node.title.split("/").firstOrNull().orEmpty()
+            // The title isn't annotated for nullability, so null is handled instead of crashing the service.
+            val applicationId = node.title?.toString()?.substringBefore('/').orEmpty()
             when {
                 blockedAppIds.any { applicationId.startsWith(it) } -> {
                     // Off by default, as it logs which apps are autofilled. Enable with
@@ -109,8 +110,8 @@ internal class StructureParser {
         val htmlInfo = node.htmlInfo
         if (htmlInfo?.tag?.lowercase() == "input") {
             htmlInfo.attributes?.forEach { attrPair ->
-                if (attrPair.first.lowercase() == "type") {
-                    when (attrPair.second.lowercase()) {
+                if (attrPair?.first?.lowercase() == "type") {
+                    when (attrPair.second?.lowercase()) {
                         ATTR_TEL, ATTR_EMAIL -> {
                             if (result.passwordId == null) {
                                 result.usernameId = node.autofillId
