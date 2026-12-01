@@ -14,6 +14,7 @@ import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.PaymentMethodType
 import com.adyen.testcards.domain.SearchUseCase
 import com.adyen.testcards.domain.TestDataItem
+import com.adyen.testcards.ui.PaymentMethodsUIState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -84,7 +85,7 @@ internal class AutofillViewModel @Inject constructor(
         }
         .onEach { viewModelState.update { it.copy(isLoading = false) } }
 
-    val uiState: StateFlow<AutofillUIState> = combine(
+    val uiState: StateFlow<PaymentMethodsUIState> = combine(
         viewModelState,
         paymentMethodFlow,
         searchResults,
@@ -168,21 +169,10 @@ private data class AutofillViewModelState(
     val hasError: Boolean = false,
 ) {
 
-    fun toUIState() = when {
-        hasError -> AutofillUIState.Error(
-            isLoading = isLoading,
-            query = query,
-        )
-
-        paymentMethods.isEmpty() -> AutofillUIState.Empty(
-            isLoading = isLoading,
-            query = query,
-        )
-
-        else -> AutofillUIState.Content(
-            isLoading = isLoading,
-            query = query,
-            paymentMethods = paymentMethods,
-        )
+    fun toUIState(): PaymentMethodsUIState = when {
+        hasError -> PaymentMethodsUIState.Error(query)
+        isLoading -> PaymentMethodsUIState.Loading(query)
+        paymentMethods.isEmpty() -> PaymentMethodsUIState.Empty(query)
+        else -> PaymentMethodsUIState.Content(query, paymentMethods)
     }
 }

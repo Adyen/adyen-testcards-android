@@ -46,6 +46,7 @@ import com.adyen.testcards.ui.AppVersion
 import com.adyen.testcards.ui.EmptyState
 import com.adyen.testcards.ui.ErrorState
 import com.adyen.testcards.ui.PaymentMethodList
+import com.adyen.testcards.ui.PaymentMethodsUIState
 import com.adyen.testcards.ui.fadeThrough
 
 @Composable
@@ -63,7 +64,7 @@ internal fun MainScreen(
 
 @Composable
 private fun MainScreen(
-    uiState: MainUIState,
+    uiState: PaymentMethodsUIState,
     onQueryChange: (String) -> Unit,
     onFavoriteClick: (TestDataItem, Boolean) -> Unit,
 ) {
@@ -90,17 +91,18 @@ private fun MainScreen(
         // Includes the keyboard, so the end of the list stays reachable while searching.
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
-        // Keyed on the kind of state, so the list only fades when switching to or from the empty or error state.
+        // Keyed on the kind of state, so the list only fades when it appears or switches to the empty or error state.
         AnimatedContent(
             targetState = uiState,
-            contentKey = { it::class to it.isLoading },
+            contentKey = { it::class },
             transitionSpec = { fadeThrough() },
             label = "main",
         ) { state ->
             when (state) {
-                is MainUIState.Content -> MainContent(state, onFavoriteClick, innerPadding)
-                is MainUIState.Empty -> if (!state.isLoading) MainEmpty(state.query, innerPadding)
-                is MainUIState.Error -> MainError(innerPadding)
+                is PaymentMethodsUIState.Loading -> Unit
+                is PaymentMethodsUIState.Content -> MainContent(state, onFavoriteClick, innerPadding)
+                is PaymentMethodsUIState.Empty -> MainEmpty(state.query, innerPadding)
+                is PaymentMethodsUIState.Error -> MainError(innerPadding)
             }
         }
     }
@@ -142,7 +144,7 @@ private fun MainScreen(
 
 @Composable
 private fun MainContent(
-    uiState: MainUIState.Content,
+    uiState: PaymentMethodsUIState.Content,
     onFavoriteClick: (TestDataItem, Boolean) -> Unit,
     innerPadding: PaddingValues,
 ) {

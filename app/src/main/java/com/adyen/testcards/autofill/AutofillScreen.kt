@@ -22,6 +22,7 @@ import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.EmptyState
 import com.adyen.testcards.ui.ErrorState
 import com.adyen.testcards.ui.PaymentMethodList
+import com.adyen.testcards.ui.PaymentMethodsUIState
 import com.adyen.testcards.ui.fadeThrough
 
 @Composable
@@ -43,7 +44,7 @@ internal fun AutofillScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AutofillScreen(
-    uiState: AutofillUIState,
+    uiState: PaymentMethodsUIState,
     onDismiss: () -> Unit,
     onQueryChange: (String) -> Unit,
     onFavoriteClick: (TestDataItem, Boolean) -> Unit,
@@ -68,17 +69,18 @@ private fun AutofillScreen(
                     .padding(16.dp),
             )
 
-            // Keyed on the kind of state, so the list only fades when switching to or from the empty or error state.
+            // Keyed on the kind of state, so the list only fades when it appears or switches to the empty or error state.
             AnimatedContent(
                 targetState = uiState,
-                contentKey = { it::class to it.isLoading },
+                contentKey = { it::class },
                 transitionSpec = { fadeThrough() },
                 label = "autofill",
             ) { state ->
                 when (state) {
-                    is AutofillUIState.Content -> AutofillContent(state, onFavoriteClick, onPaymentMethodClick)
-                    is AutofillUIState.Empty -> if (!state.isLoading) EmptyState(state.query)
-                    is AutofillUIState.Error -> ErrorState()
+                    is PaymentMethodsUIState.Loading -> Unit
+                    is PaymentMethodsUIState.Content -> AutofillContent(state, onFavoriteClick, onPaymentMethodClick)
+                    is PaymentMethodsUIState.Empty -> EmptyState(state.query)
+                    is PaymentMethodsUIState.Error -> ErrorState()
                 }
             }
         }
@@ -87,7 +89,7 @@ private fun AutofillScreen(
 
 @Composable
 private fun AutofillContent(
-    uiState: AutofillUIState.Content,
+    uiState: PaymentMethodsUIState.Content,
     onFavoriteClick: (TestDataItem, Boolean) -> Unit,
     onPaymentMethodClick: (TestDataItem) -> Unit,
 ) {

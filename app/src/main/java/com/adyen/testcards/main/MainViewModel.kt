@@ -8,6 +8,7 @@ import com.adyen.testcards.domain.CombinedPaymentMethods
 import com.adyen.testcards.domain.GetPaymentMethodsUseCase
 import com.adyen.testcards.domain.SearchUseCase
 import com.adyen.testcards.domain.TestDataItem
+import com.adyen.testcards.ui.PaymentMethodsUIState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +40,7 @@ internal class MainViewModel @Inject constructor(
     private val paymentMethodFlow = getPaymentMethodsUseCase.getPaymentMethods()
         .onEach { viewModelState.update { it.copy(isLoading = false) } }
 
-    val uiState: StateFlow<MainUIState> = combine(
+    val uiState: StateFlow<PaymentMethodsUIState> = combine(
         viewModelState,
         paymentMethodFlow,
         searchResults,
@@ -96,21 +97,10 @@ private data class MainViewModelState(
     val paymentMethods: CombinedPaymentMethods = CombinedPaymentMethods(),
 ) {
 
-    fun toUIState() = when {
-        hasError -> MainUIState.Error(
-            isLoading = isLoading,
-            query = query,
-        )
-
-        paymentMethods.isEmpty() -> MainUIState.Empty(
-            isLoading = isLoading,
-            query = query,
-        )
-
-        else -> MainUIState.Content(
-            isLoading = isLoading,
-            query = query,
-            paymentMethods = paymentMethods,
-        )
+    fun toUIState(): PaymentMethodsUIState = when {
+        hasError -> PaymentMethodsUIState.Error(query)
+        isLoading -> PaymentMethodsUIState.Loading(query)
+        paymentMethods.isEmpty() -> PaymentMethodsUIState.Empty(query)
+        else -> PaymentMethodsUIState.Content(query, paymentMethods)
     }
 }
