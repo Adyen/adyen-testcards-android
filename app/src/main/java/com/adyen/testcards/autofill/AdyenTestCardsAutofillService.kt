@@ -22,7 +22,7 @@ class AdyenTestCardsAutofillService : AutofillService() {
     private val requestCode = AtomicInteger()
 
     override fun onFillRequest(request: FillRequest, cancellationSignal: CancellationSignal, callback: FillCallback) {
-        Log.d(TAG, "onFillRequest")
+        if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "onFillRequest")
         var pendingIntent: PendingIntent? = null
 
         cancellationSignal.setOnCancelListener {

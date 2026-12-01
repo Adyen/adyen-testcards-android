@@ -17,7 +17,9 @@ internal class StructureParser {
             val applicationId = node.title.split("/").firstOrNull().orEmpty()
             when {
                 blockedAppIds.any { applicationId.startsWith(it) } -> {
-                    Log.d(TAG, "Application ID ignored: $applicationId")
+                    // Off by default, as it logs which apps are autofilled. Enable with
+                    // `adb shell setprop log.tag.StructureParser DEBUG`.
+                    if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "Application ID ignored: $applicationId")
                 }
 
                 else -> {
@@ -57,7 +59,6 @@ internal class StructureParser {
     }
 
     private fun parseNodeByAutofillHint(node: ViewNode, result: ParsedStructure) {
-        Log.d(TAG, "Parsing by autofill hint")
         node.autofillHints?.forEach { hint ->
             // Card hints are compared per word, so "cc-exp-month" doesn't count as "cc-exp". Web hints can have several
             // words, for example "billing cc-exp".
@@ -108,7 +109,6 @@ internal class StructureParser {
     }
 
     private fun parseNodeByHtmlInfo(node: ViewNode, result: ParsedStructure) {
-        Log.d(TAG, "Parsing by html info")
         val htmlInfo = node.htmlInfo
         if (htmlInfo?.tag?.lowercase() == "input") {
             htmlInfo.attributes?.forEach { attrPair ->
@@ -136,7 +136,6 @@ internal class StructureParser {
     }
 
     private fun parseNodeByInputType(node: ViewNode, result: ParsedStructure) {
-        Log.d(TAG, "Parsing by input type")
         when (node.inputType and InputType.TYPE_MASK_CLASS) {
             InputType.TYPE_CLASS_TEXT -> parseByInputTypeText(node, result)
             InputType.TYPE_CLASS_NUMBER -> parseByInputTypeNumber(node, result)
@@ -145,7 +144,6 @@ internal class StructureParser {
     }
 
     private fun parseByInputTypeText(node: ViewNode, result: ParsedStructure) {
-        Log.d(TAG, "Parsing by input type - text")
         when (node.inputType and InputType.TYPE_MASK_VARIATION) {
             InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,
             InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS -> {
@@ -170,7 +168,6 @@ internal class StructureParser {
     }
 
     private fun parseByInputTypeNumber(node: ViewNode, result: ParsedStructure) {
-        Log.d(TAG, "Parsing by input type - number")
         when (node.inputType and InputType.TYPE_MASK_VARIATION) {
             InputType.TYPE_NUMBER_VARIATION_NORMAL -> {
                 if (result.usernameCandidate == null) {
@@ -185,7 +182,6 @@ internal class StructureParser {
     }
 
     private fun parseByInputTypeNull(node: ViewNode, result: ParsedStructure) {
-        Log.d(TAG, "Parsing by input type - null")
         when (node.className) {
             EDIT_TEXT_CLASSNAME,
             APP_COMPAT_EDIT_TEXT_CLASSNAME -> {
