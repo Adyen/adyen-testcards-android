@@ -16,10 +16,13 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
+/**
+ * Menu to copy one of the [items] (label to value) to the clipboard. [items] is only called while the menu is shown.
+ */
 @Composable
 fun CopyMenu(
     expanded: Boolean,
-    items: Map<String, String>,
+    items: () -> Map<String, String>,
     onDismissRequest: () -> Unit,
 ) {
     DropdownMenu(
@@ -36,7 +39,7 @@ fun CopyMenu(
         HorizontalDivider()
 
         val clipboardManager: Clipboard = LocalClipboard.current
-        items.forEach { (title, value) ->
+        items().forEach { (title, value) ->
             val coroutineScope = rememberCoroutineScope()
             DropdownMenuItem(
                 text = { Text(title) },

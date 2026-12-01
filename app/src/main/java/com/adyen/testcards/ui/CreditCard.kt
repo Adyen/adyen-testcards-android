@@ -22,6 +22,8 @@ import com.adyen.testcards.ui.theme.AdyenTheme
  */
 internal const val CREDIT_CARD_CONTENT_TYPE = "CreditCard"
 
+private val TabularNumbers = TextStyle(fontFeatureSettings = "tnum")
+
 internal fun LazyListScope.creditCardSection(
     groups: List<CreditCardGroup>,
     onFavoriteClick: (CreditCard, Boolean) -> Unit,
@@ -64,14 +66,16 @@ internal fun CreditCard(
 
     PaymentMethodListItem(
         title = card.number,
-        titleStyle = TextStyle(fontFeatureSettings = "tnum"),
+        titleStyle = TabularNumbers,
         shapes = shapes,
         isFavorite = card.isFavorite,
         onFavoriteClick = { onFavoriteClick(card, it) },
-        copyItems = buildMap {
-            set("Number", card.number)
-            set("Expiry date", card.expiryDate)
-            card.securityCode?.let { set("Security code", it) }
+        copyItems = {
+            buildMap {
+                set("Number", card.number)
+                set("Expiry date", card.expiryDate)
+                card.securityCode?.let { set("Security code", it) }
+            }
         },
         icon = card.icon,
         onClick = onClick?.let { { it(card) } },

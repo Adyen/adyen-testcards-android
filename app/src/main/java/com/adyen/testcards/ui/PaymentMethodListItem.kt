@@ -21,7 +21,7 @@ import androidx.compose.ui.text.TextStyle
  * Segmented list item for a test card or credential.
  *
  * Clicking calls [onClick], or opens the copy menu when [onClick] is `null`. Long clicking always opens the copy menu
- * with [copyItems] (label to value).
+ * with [copyItems] (label to value), which is only called once the menu opens.
  */
 @Composable
 internal fun PaymentMethodListItem(
@@ -29,7 +29,7 @@ internal fun PaymentMethodListItem(
     shapes: ListItemShapes,
     isFavorite: Boolean,
     onFavoriteClick: (Boolean) -> Unit,
-    copyItems: Map<String, String>,
+    copyItems: () -> Map<String, String>,
     modifier: Modifier = Modifier,
     titleStyle: TextStyle = TextStyle.Default,
     overline: String? = null,

@@ -63,7 +63,7 @@ internal fun PaymentMethodEntry(
         shapes = shapes,
         isFavorite = entry.isFavorite,
         onFavoriteClick = { onFavoriteClick(entry, it) },
-        copyItems = entry.fields.associate { it.label to it.value },
+        copyItems = { entry.fields.associate { it.label to it.value } },
         // Outside of their own section (in favorites) entries show which payment method they belong to.
         overline = listOfNotNull(entry.methodName, entry.context).joinToString(" · ").takeIf { entry.showIcon },
         icon = entry.icon.takeIf { entry.showIcon },

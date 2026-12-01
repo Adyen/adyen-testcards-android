@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.adyen.testcards.R
 
+private val IconShape = RoundedCornerShape(5.dp)
+
 @Composable
 fun PaymentMethodIcon(
     @DrawableRes resId: Int,
@@ -33,8 +35,8 @@ fun PaymentMethodIcon(
         contentScale = ContentScale.Fit,
         modifier = modifier
             .width(width)
-            .clip(RoundedCornerShape(5.dp))
-            .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(5.dp)),
+            .clip(IconShape)
+            .border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, IconShape),
     )
 }
 
