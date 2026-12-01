@@ -7,7 +7,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 @JsonClass(generateAdapter = true)
-data class CreditCardGroupData(
+internal data class CreditCardGroupData(
     val group: String,
     val logo: String,
     val items: List<CreditCardData>,
@@ -21,7 +21,7 @@ data class CreditCardGroupData(
 }
 
 @JsonClass(generateAdapter = true)
-data class CreditCardData(
+internal data class CreditCardData(
     @Json(name = "cardnumber") val number: String,
     @Json(name = "expiry") val expiryDate: String,
     @Json(name = "CVC") val securityCode: String,

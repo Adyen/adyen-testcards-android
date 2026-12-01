@@ -39,7 +39,7 @@
         <service
             android:name=".autofill.AdyenTestCardsAutofillService"
             android:exported="true"
-            android:label="Adyen Test Cards"
+            android:label="@string/app_name"
             android:permission="android.permission.BIND_AUTOFILL_SERVICE"
             tools:targetApi="r">
 

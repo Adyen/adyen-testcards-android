@@ -10,14 +10,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.adyen.testcards.domain.CreditCard
 import com.adyen.testcards.domain.PaymentMethodEntry
+import com.adyen.testcards.domain.TestDataItem
 
-fun LazyListScope.favoritesSection(
+internal fun LazyListScope.favoritesSection(
+    title: String,
     creditCards: List<CreditCard>,
     entries: List<PaymentMethodEntry>,
-    onFavoriteClick: (Any, Boolean) -> Unit,
-    onItemClick: ((Any) -> Unit)? = null,
+    onFavoriteClick: (TestDataItem, Boolean) -> Unit,
+    onItemClick: ((TestDataItem) -> Unit)? = null,
 ) {
-    sectionHeader(key = "Favorites", title = "Favorites") {
+    sectionHeader(key = "Favorites", title = title) {
         Icon(
             imageVector = Icons.Default.Favorite,
             contentDescription = null,
@@ -26,17 +28,19 @@ fun LazyListScope.favoritesSection(
         )
     }
 
-    segmentedItems(
+    segmentedItems<TestDataItem>(
         items = creditCards + entries,
         key = { item ->
             when (item) {
                 is CreditCard -> "fav" + item.number
                 is PaymentMethodEntry -> "fav" + item.id
-                else -> error("Unknown favorite: $item")
             }
         },
         contentType = { item ->
-            if (item is CreditCard) CREDIT_CARD_CONTENT_TYPE else PAYMENT_METHOD_ENTRY_CONTENT_TYPE
+            when (item) {
+                is CreditCard -> CREDIT_CARD_CONTENT_TYPE
+                is PaymentMethodEntry -> PAYMENT_METHOD_ENTRY_CONTENT_TYPE
+            }
         },
     ) { item, shapes, modifier ->
         when (item) {

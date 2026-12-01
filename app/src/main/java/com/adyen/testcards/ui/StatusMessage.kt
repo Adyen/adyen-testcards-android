@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -31,11 +32,11 @@ internal fun EmptyState(query: String, modifier: Modifier = Modifier) {
     val hasQuery = query.isNotBlank()
     StatusMessage(
         image = R.drawable.card_phone_payment,
-        title = if (hasQuery) "No results" else "No test data",
+        title = stringResource(if (hasQuery) R.string.empty_search_title else R.string.empty_title),
         description = if (hasQuery) {
-            "Nothing matches \u201C${query.trim()}\u201D. Try a card number, brand, payment method or country."
+            stringResource(R.string.empty_search_description, query.trim())
         } else {
-            "There are no test cards or credentials to show."
+            stringResource(R.string.empty_description)
         },
         modifier = modifier,
     )
@@ -48,8 +49,8 @@ internal fun EmptyState(query: String, modifier: Modifier = Modifier) {
 internal fun ErrorState(modifier: Modifier = Modifier) {
     StatusMessage(
         image = R.drawable.man_shrugging,
-        title = "Error!",
-        description = "Whoops, something went wrong...",
+        title = stringResource(R.string.error_title),
+        description = stringResource(R.string.error_description),
         modifier = modifier,
     )
 }
@@ -90,6 +91,10 @@ internal fun AppVersion(modifier: Modifier = Modifier) {
     // Looking up the package info is an IPC call, so it is remembered instead of repeated on every recomposition.
     val versionName = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
     versionName?.let { version ->
-        Text("Version: $version", style = MaterialTheme.typography.labelMedium, modifier = modifier)
+        Text(
+            stringResource(R.string.app_version, version),
+            style = MaterialTheme.typography.labelMedium,
+            modifier = modifier
+        )
     }
 }

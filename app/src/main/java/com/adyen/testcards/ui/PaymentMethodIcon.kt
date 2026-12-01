@@ -23,7 +23,7 @@ import com.adyen.testcards.R
 private val IconShape = RoundedCornerShape(5.dp)
 
 @Composable
-fun PaymentMethodIcon(
+internal fun PaymentMethodIcon(
     @DrawableRes resId: Int,
     modifier: Modifier = Modifier,
     width: Dp = 36.dp,

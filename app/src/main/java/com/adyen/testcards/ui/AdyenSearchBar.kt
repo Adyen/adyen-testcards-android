@@ -27,12 +27,13 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import com.adyen.testcards.R
 
 @Composable
-fun AdyenSearchBar(
+internal fun AdyenSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -55,7 +56,7 @@ fun AdyenSearchBar(
                 textFieldState = textFieldState,
                 searchBarState = searchBarState,
                 onSearch = { focusManager.clearFocus() },
-                placeholder = { Text("Search...") },
+                placeholder = { Text(stringResource(R.string.search_placeholder)) },
                 leadingIcon = {
                     Icon(
                         ImageVector.vectorResource(R.drawable.ic_adyen),
@@ -71,7 +72,7 @@ fun AdyenSearchBar(
                         exit = fadeOut() + scaleOut(),
                     ) {
                         IconButton(onClick = { textFieldState.clearText() }) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear search")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.search_clear))
                         }
                     }
                 },

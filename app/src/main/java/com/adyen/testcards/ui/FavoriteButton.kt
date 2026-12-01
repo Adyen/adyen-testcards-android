@@ -15,9 +15,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import com.adyen.testcards.R
 import com.adyen.testcards.ui.theme.AdyenTheme
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
@@ -36,6 +38,7 @@ internal fun FavoriteButton(
     // A single animated icon instead of AnimatedContent, so rows that are never toggled don't set up a transition.
     val scale = remember { Animatable(1f) }
     val coroutineScope = rememberCoroutineScope()
+    val label = stringResource(R.string.favorite)
 
     IconToggleButton(
         checked = isFavorite,
@@ -50,7 +53,7 @@ internal fun FavoriteButton(
             }
         },
         // The toggle state (on/off) is announced on top of this label.
-        modifier = Modifier.semantics { contentDescription = "Favorite" },
+        modifier = Modifier.semantics { contentDescription = label },
     ) {
         Icon(
             imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Default.FavoriteBorder,

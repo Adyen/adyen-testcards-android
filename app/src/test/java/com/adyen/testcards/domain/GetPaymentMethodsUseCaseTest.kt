@@ -16,7 +16,6 @@ class GetPaymentMethodsUseCaseTest {
 
     private suspend fun load(favoriteRepository: FakeFavoriteRepository): CombinedPaymentMethods {
         val useCase = GetPaymentMethodsUseCase(DefaultPaymentMethodRepository(BundledTestData), favoriteRepository)
-        useCase.load()
         return withTimeout(5.seconds) { useCase.getPaymentMethods().first() }.getOrThrow()
     }
 

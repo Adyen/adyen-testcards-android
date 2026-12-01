@@ -52,7 +52,7 @@ abstract class DataModule {
             DataStoreFactory.create(
                 serializer = StoredFavoritesSerializer,
                 corruptionHandler = ReplaceFileCorruptionHandler { e ->
-                    Log.e("DataModule", "", e)
+                    Log.e("DataModule", "Stored favorites are corrupted, so they are reset.", e)
                     StoredFavorites.getDefaultInstance()
                 },
                 migrations = listOf(LegacyFavoritesMigration(testDataSource)),

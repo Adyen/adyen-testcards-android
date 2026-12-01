@@ -1,11 +1,11 @@
 package com.adyen.testcards.domain
 
-data class PaymentMethods(
+internal data class PaymentMethods(
     val creditCards: List<CreditCardGroup> = emptyList(),
     val paymentMethods: List<PaymentMethod> = emptyList(),
 )
 
-data class CombinedPaymentMethods(
+internal data class CombinedPaymentMethods(
     val favoriteCreditCards: List<CreditCard> = emptyList(),
     val favoriteEntries: List<PaymentMethodEntry> = emptyList(),
     val creditCards: List<CreditCardGroup> = emptyList(),

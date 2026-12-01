@@ -2,13 +2,13 @@ package com.adyen.testcards.domain
 
 import androidx.annotation.DrawableRes
 
-data class CreditCardGroup(
+internal data class CreditCardGroup(
     val group: String,
     @DrawableRes val icon: Int,
     val items: List<CreditCard>,
 )
 
-data class CreditCard(
+internal data class CreditCard(
     val number: String,
     val expiryDate: String,
     val securityCode: String?,
@@ -16,7 +16,7 @@ data class CreditCard(
     val is3DS: Boolean,
     val isFavorite: Boolean = false,
     @DrawableRes val icon: Int? = null,
-) {
+) : TestDataItem {
 
     fun toSearchString(): String = "$number $expiryDate ${securityCode.orEmpty()} ${issuingCountry.orEmpty()}"
 }

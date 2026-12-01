@@ -13,16 +13,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.adyen.testcards.R
 import kotlinx.coroutines.launch
 
 /**
  * Menu to copy one of the [items] (label to value) to the clipboard. [items] is only called while the menu is shown.
  */
 @Composable
-fun CopyMenu(
+internal fun CopyMenu(
     expanded: Boolean,
-    items: () -> Map<String, String>,
+    items: @Composable () -> Map<String, String>,
     onDismissRequest: () -> Unit,
 ) {
     DropdownMenu(
@@ -30,7 +32,7 @@ fun CopyMenu(
         onDismissRequest = onDismissRequest,
     ) {
         Text(
-            text = "Copy...",
+            text = stringResource(R.string.copy_menu_title),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
             modifier = Modifier.padding(start = 12.dp, top = 8.dp, end = 12.dp, bottom = 16.dp),

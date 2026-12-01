@@ -33,6 +33,15 @@ class SearchUseCaseTest {
         entries = listOf(entry("bacs:1", null, "David Archer", "40308669")),
     )
 
+    private val visa = CreditCardGroup(
+        group = "Visa",
+        icon = 0,
+        items = listOf(
+            CreditCard("4111 1111 4555 1142", "03/30", "737", "NL", is3DS = false),
+            CreditCard("4988 4388 4388 4305", "03/30", "737", "ES", is3DS = false),
+        ),
+    )
+
     @Test
     fun `returns the whole payment method when its name matches`() = runBlocking {
         assertEquals(listOf(payByBank), searchUseCase.searchPaymentMethods("pay by", listOf(payByBank, bacs)))
@@ -55,5 +64,18 @@ class SearchUseCaseTest {
     @Test
     fun `drops payment methods without matches`() = runBlocking {
         assertEquals(emptyList<PaymentMethod>(), searchUseCase.searchPaymentMethods("nothing", listOf(payByBank, bacs)))
+    }
+
+    @Test
+    fun `filters cards by issuing country case-insensitively`() = runBlocking {
+        val result = searchUseCase.searchCreditCards("nl", listOf(visa))
+
+        assertEquals(listOf("4111 1111 4555 1142"), result.single().items.map { it.number })
+    }
+
+    @Test
+    fun `ignores spaces around the query`() = runBlocking {
+        assertEquals(listOf(visa), searchUseCase.searchCreditCards(" visa ", listOf(visa)))
+        assertEquals(listOf(bacs), searchUseCase.searchPaymentMethods("bacs ", listOf(payByBank, bacs)))
     }
 }

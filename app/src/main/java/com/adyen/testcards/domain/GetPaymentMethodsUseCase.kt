@@ -5,37 +5,27 @@ import com.adyen.testcards.data.FavoriteRepository
 import com.adyen.testcards.data.PaymentMethodRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 
 internal class GetPaymentMethodsUseCase @Inject constructor(
     private val paymentMethodRepository: PaymentMethodRepository,
-    favoriteRepository: FavoriteRepository,
+    private val favoriteRepository: FavoriteRepository,
 ) {
 
-    private val paymentMethods = MutableSharedFlow<Result<PaymentMethods>>(replay = 1)
-
-    private val combined: Flow<Result<CombinedPaymentMethods>> = combine(
-        paymentMethods,
+    /**
+     * Loads the payment methods when collected, and emits them again whenever the favorites change.
+     */
+    fun getPaymentMethods(): Flow<Result<CombinedPaymentMethods>> = combine(
+        flow { emit(fetchPaymentMethods()) },
         favoriteRepository.getFavorites(),
     ) { paymentMethods, favoriteData ->
         paymentMethods.map { combinePaymentMethods(it, favoriteData) }
     }
 
-    fun getPaymentMethods(): Flow<Result<CombinedPaymentMethods>> = combined
-
-    suspend fun load() {
-        paymentMethods.emit(fetchPaymentMethods())
-    }
-
     private suspend fun fetchPaymentMethods(): Result<PaymentMethods> = try {
-        Result.success(
-            PaymentMethods(
-                creditCards = paymentMethodRepository.getCreditCards().map { it.toDomain() },
-                paymentMethods = paymentMethodRepository.getPaymentMethods().map { it.toDomain() },
-            ),
-        )
+        Result.success(paymentMethodRepository.getPaymentMethods())
     } catch (e: CancellationException) {
         throw e
     } catch (e: Throwable) {
