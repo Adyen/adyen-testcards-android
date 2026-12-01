@@ -58,16 +58,8 @@ internal class StructureParser {
 
     private fun parseNodeByAutofillHint(node: ViewNode, result: ParsedStructure) {
         node.autofillHints?.forEach { hint ->
-            // Card hints are compared per word, so "cc-exp-month" doesn't count as "cc-exp". Web hints can have several
-            // words, for example "billing cc-exp".
-            val words = hint.lowercase().split(WHITESPACE)
-            fun matches(hints: Set<String>) = words.any { it in hints }
-            when {
-                hint.contains(View.AUTOFILL_HINT_USERNAME, true) ||
-                    hint.contains(View.AUTOFILL_HINT_EMAIL_ADDRESS, true) ||
-                    hint.contains(View.AUTOFILL_HINT_PHONE, true) ||
-                    hint.contains(AUTOFILL_HINT_EMAIL, true) ||
-                    hint.contains(AUTOFILL_HINT_LOGIN, true) -> {
+            when (fieldForHint(hint)) {
+                HintField.USERNAME -> {
                     if (result.passwordId == null) {
                         result.usernameId = node.autofillId
                     } else {
@@ -75,33 +67,21 @@ internal class StructureParser {
                     }
                 }
 
-                hint.contains(View.AUTOFILL_HINT_PASSWORD, true) -> {
-                    result.passwordId = node.autofillId
-                }
+                HintField.PASSWORD -> result.passwordId = node.autofillId
 
-                matches(CREDIT_CARD_NUMBER_HINTS) -> {
-                    result.creditCardNumberId = node.autofillId
-                }
+                HintField.CREDIT_CARD_NUMBER -> result.creditCardNumberId = node.autofillId
 
-                matches(CREDIT_CARD_EXPIRY_DATE_HINTS) -> {
-                    result.creditCardExpiryDateId = node.autofillId
-                }
+                HintField.CREDIT_CARD_EXPIRY_DATE -> result.creditCardExpiryDateId = node.autofillId
 
-                matches(CREDIT_CARD_SECURITY_CODE_HINTS) -> {
-                    result.creditCardSecurityCodeId = node.autofillId
-                }
+                HintField.CREDIT_CARD_SECURITY_CODE -> result.creditCardSecurityCodeId = node.autofillId
 
-                hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_NUMBER, true) -> {
-                    result.giftCardNumberId = node.autofillId
-                }
+                HintField.GIFT_CARD_NUMBER -> result.giftCardNumberId = node.autofillId
 
-                hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_PIN, true) -> {
-                    result.giftCardPinId = node.autofillId
-                }
+                HintField.GIFT_CARD_PIN -> result.giftCardPinId = node.autofillId
 
-                hint.contains(HintConstants.AUTOFILL_HINT_UPI_VPA, true) -> {
-                    result.upiVpaId = node.autofillId
-                }
+                HintField.UPI_VPA -> result.upiVpaId = node.autofillId
+
+                null -> Unit
             }
         }
     }
@@ -218,5 +198,52 @@ internal class StructureParser {
             "com.android.settings",
             "com.google.android.settings",
         )
+
+        /**
+         * Returns the field that an autofill [hint] stands for, or `null` when it isn't supported.
+         */
+        internal fun fieldForHint(hint: String): HintField? {
+            // Card hints are compared per word, so "cc-exp-month" doesn't count as "cc-exp". Web hints can have several
+            // words, for example "billing cc-exp".
+            val words = hint.lowercase().split(WHITESPACE)
+            fun matches(hints: Set<String>) = words.any { it in hints }
+            return when {
+                hint.contains(View.AUTOFILL_HINT_USERNAME, true) ||
+                    hint.contains(View.AUTOFILL_HINT_EMAIL_ADDRESS, true) ||
+                    hint.contains(View.AUTOFILL_HINT_PHONE, true) ||
+                    hint.contains(AUTOFILL_HINT_EMAIL, true) ||
+                    hint.contains(AUTOFILL_HINT_LOGIN, true) -> HintField.USERNAME
+
+                hint.contains(View.AUTOFILL_HINT_PASSWORD, true) -> HintField.PASSWORD
+
+                matches(CREDIT_CARD_NUMBER_HINTS) -> HintField.CREDIT_CARD_NUMBER
+
+                matches(CREDIT_CARD_EXPIRY_DATE_HINTS) -> HintField.CREDIT_CARD_EXPIRY_DATE
+
+                matches(CREDIT_CARD_SECURITY_CODE_HINTS) -> HintField.CREDIT_CARD_SECURITY_CODE
+
+                hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_NUMBER, true) -> HintField.GIFT_CARD_NUMBER
+
+                hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_PIN, true) -> HintField.GIFT_CARD_PIN
+
+                hint.contains(HintConstants.AUTOFILL_HINT_UPI_VPA, true) -> HintField.UPI_VPA
+
+                else -> null
+            }
+        }
     }
+}
+
+/**
+ * A form field that can be recognized by its autofill hint.
+ */
+internal enum class HintField {
+    USERNAME,
+    PASSWORD,
+    CREDIT_CARD_NUMBER,
+    CREDIT_CARD_EXPIRY_DATE,
+    CREDIT_CARD_SECURITY_CODE,
+    GIFT_CARD_NUMBER,
+    GIFT_CARD_PIN,
+    UPI_VPA,
 }
