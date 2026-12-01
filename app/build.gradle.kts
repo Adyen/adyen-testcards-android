@@ -59,11 +59,6 @@ android {
         compose = true
     }
 
-    testOptions {
-        // Lets unit tests run code that logs with android.util.Log.
-        unitTests.isReturnDefaultValues = true
-    }
-
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"

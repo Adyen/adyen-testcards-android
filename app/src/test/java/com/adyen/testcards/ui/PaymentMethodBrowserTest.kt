@@ -19,6 +19,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.time.Duration.Companion.seconds
 
 class PaymentMethodBrowserTest {
@@ -26,6 +27,9 @@ class PaymentMethodBrowserTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private val favoriteRepository = FakeFavoriteRepository()
+
+    // Called from the browser's scope, so it needs to be thread-safe.
+    private val errors = CopyOnWriteArrayList<Throwable>()
 
     private fun browser(
         testDataSource: TestDataSource = BundledTestData,
@@ -39,6 +43,7 @@ class PaymentMethodBrowserTest {
         favoriteRepository = favoriteRepository,
         scope = scope,
         filter = filter,
+        onError = { errors += it },
     )
 
     private suspend fun PaymentMethodBrowser.awaitContent(query: String = ""): PaymentMethodsUIState.Content =
@@ -63,7 +68,8 @@ class PaymentMethodBrowserTest {
         val browser = browser(testDataSource = { error("Broken test data") })
 
         browser.awaitState { it is PaymentMethodsUIState.Error }
-        Unit
+
+        assertEquals("Broken test data", errors.single().message)
     }
 
     @Test

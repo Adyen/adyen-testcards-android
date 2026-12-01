@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
  * @param scope The scope the state is kept in, usually the view model's scope.
  * @param filter Applied to the payment methods before they are searched, for example to only show what can fill a
  * form.
+ * @param onError Called when the payment methods can't be loaded.
  */
 internal class PaymentMethodBrowser(
     getPaymentMethodsUseCase: GetPaymentMethodsUseCase,
@@ -29,6 +30,7 @@ internal class PaymentMethodBrowser(
     private val favoriteRepository: FavoriteRepository,
     private val scope: CoroutineScope,
     filter: (CombinedPaymentMethods) -> CombinedPaymentMethods = { it },
+    onError: (Throwable) -> Unit = { Log.e(TAG, "Failed to load payment methods.", it) },
 ) {
 
     private val query = MutableStateFlow("")
@@ -42,7 +44,7 @@ internal class PaymentMethodBrowser(
                 result.fold(
                     onSuccess = { toUIState(query, search(filter(it), query)) },
                     onFailure = {
-                        Log.e(TAG, "Failed to load payment methods.", it)
+                        onError(it)
                         PaymentMethodsUIState.Error(query)
                     },
                 )
