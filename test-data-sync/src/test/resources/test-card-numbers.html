@@ -27,74 +27,23 @@
         
         
         
-        <script nonce="7605adfcf934e3d054e71e33e68d24a9">
-                            // Define dataLayer and the gtag function.
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-
-                // Set default consent to 'denied' as a placeholder
-                // Determine actual values based on your own requirements
-                gtag('consent', 'default', {
-                    'ad_storage': 'denied',
-                    'ad_user_data': 'denied',
-                    'ad_personalization': 'denied',
-                    'analytics_storage': 'denied'
-                });
-                    </script>
+        
                                     <!-- Google Tag Manager -->
-                <script nonce="7605adfcf934e3d054e71e33e68d24a9">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                        'https://www.googletagmanager.com/gtm.js?id='+i+dl+ '&gtm_auth=afdbAXrh3-yNk9m3Wq79uw&gtm_preview=env-1&gtm_cookies_win=x';f.parentNode.insertBefore(j,f);
-                    })(window,document,'script','dataLayer','GTM-575TF4H');</script>
+                
                 <!-- End Google Tag Manager -->
                     
                 <!-- OneTrust Cookies Consent Notice start for adyen.com -->
-    <script nonce="7605adfcf934e3d054e71e33e68d24a9" src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="0192d86c-04a9-7967-9a48-20d2b66f78e8"></script>
-    <script nonce="7605adfcf934e3d054e71e33e68d24a9" type="text/javascript">
-        function OptanonWrapper() { }
-    </script>
+    
+    
     <!-- OneTrust Cookies Consent Notice end for adyen.com -->
 
-                <script nonce="7605adfcf934e3d054e71e33e68d24a9">
-            if (typeof Object.assign != 'function') {
-                Object.assign = function(target) {
-                    'use strict';
-                    if (target == null) {
-                        throw new TypeError('Cannot convert undefined or null to object');
-                    }
-
-                    target = Object(target);
-                    for (var index = 1; index < arguments.length; index++) {
-                        var source = arguments[index];
-                        if (source != null) {
-                            for (var key in source) {
-                                if (Object.prototype.hasOwnProperty.call(source, key)) {
-                                    target[key] = source[key];
-                                }
-                            }
-                        }
-                    }
-                    return target;
-                };
-            }
-        </script>
+                
         
                         <link href="/assets/2afc0f5f847447b3bdc6d4502f6a6288.css" type="text/css" rel="stylesheet" integrity="sha256-/Tn+izfOR9amtDpo8zNN0FwYdh89V7aJoDKqyZWGHLY=">
 
 
-                                    <script nonce="7605adfcf934e3d054e71e33e68d24a9" src="/assets/1852e068e714ed7039b7e8ade4a5dda8.js" integrity="sha256-VK5GNUtm/Tst6r+ULI2ZTkcWB4OQqthQ5Bm8TuDQfvs="></script>
-<script nonce="7605adfcf934e3d054e71e33e68d24a9">
-$(document).ready(function(){
-    $('a[rel="lightbox"]').featherlight({
-        openSpeed: 250,
-        closeSpeed: 250,
-        closeOnClick: 'background',
-        closeOnEsc: '1',
-        root: 'body'
-    });
-});
-</script>
+                                    
+
 
 
         
@@ -3206,342 +3155,7 @@ $(document).ready(function(){
 
 </div>
 
-<script nonce="7605adfcf934e3d054e71e33e68d24a9" type="text/javascript">
-    // get current page host
-    var protocol = location.protocol;
-    var slashes = protocol.concat("//");
-    var host = slashes.concat(window.location.host);
 
-    // get the previous page referrer
-    var previousPage = document.referrer;
-    var currentPage = window.location.href;
-
-    // remove the current host from the previous page
-    var previousSlug = previousPage.replace(host, '');
-    var currentSlug = currentPage.replace(host, '');
-
-    var currentSection = currentSlug.split('/').filter(i => i).shift()
-    var previousSection = previousSlug.split('/').filter(i => i).shift()
-
-    var openNewWindowKeyIsPressed = false;
-
-    const sidebarScrollingEl = $('.sidebar_navigation .sidebar_navigation__list').first();
-
-    // remove any query string
-    if (currentSlug.indexOf('?') > 0) {
-        currentSlug = currentSlug.substring(0, currentSlug.indexOf('?'));
-    }
-
-    // and hash
-    if (currentSlug.indexOf('#') > 0) {
-        currentSlug = currentSlug.substring(0, currentSlug.indexOf('#'));
-    }
-
-    var animationSpeed = 300,
-        redirectDelay = 350;
-
-    // localStorageKey to keep menu scroll position
-    var localStorageKey = 'menuScrollPosition';
-
-    // check if we should reposition the menu content
-    var menuScrollPosition;
-
-    if (currentSection !== previousSection) {
-        menuScrollPosition = 0;
-        window.localStorage.setItem(localStorageKey, menuScrollPosition);
-    } else {
-        menuScrollPosition = window.localStorage.getItem(localStorageKey);
-    }
-
-    if (typeof (menuScrollPosition) != 'undefined' && menuScrollPosition != null && menuScrollPosition !== 0) {
-        sidebarScrollingEl.scrollTop(menuScrollPosition);
-    } else {
-        // in this case, lets check if we need to scroll down to show the selected element
-        setTimeout(function () {
-            searchAndScrollToCurrentPageLinkInSidebar();
-        }, 500);
-    }
-
-    /**
-     * Search in the sidebar for the selected element, and scroll the menu down to show it
-     */
-    function searchAndScrollToCurrentPageLinkInSidebar() {
-        // get the current selected page
-        var currentPageLinkInSidebar = sidebarScrollingEl.find('.sidebar_navigation__link--active');
-
-        var headerHeight = document.querySelector('.header-docs').offsetHeight;
-
-        // check if we actually have anything selected
-        if (currentPageLinkInSidebar.length > 0) {
-            // if we do, lets get its offset inside the menu
-            var currentPageLinkInSidebarOffset = currentPageLinkInSidebar.offset().top;
-
-            // and the window height
-            var currentViewportHeight = $(window).outerHeight();
-
-            // check if the selected link is outside of the current viewport
-            if (currentPageLinkInSidebarOffset > currentViewportHeight) {
-                // and scroll to it
-                sidebarScrollingEl.scrollTop(currentPageLinkInSidebarOffset - (currentViewportHeight - headerHeight));
-            }
-        }
-    }
-
-    /**
-     * Saves the current scroll position of the sidebar navigation menu
-     */
-    function saveMenuPosition() {
-        // save menu position
-        var menuScrollPosition = sidebarScrollingEl.scrollTop();
-
-        if (window.localStorage.getItem(localStorageKey) === null) {
-            window.localStorage.setItem(localStorageKey, menuScrollPosition);
-        } else if (window.localStorage.getItem(localStorageKey) !== menuScrollPosition) {
-            window.localStorage.removeItem(localStorageKey);
-            window.localStorage.setItem(localStorageKey, menuScrollPosition);
-        }
-    }
-
-    /**
-     * Trigger the loading animation and send the user to the received URL
-     */
-    function switchPageAnimation() {
-        // when in small viewports, close the menu
-        $('body').removeClass('openMenu');
-
-        // fade the content out
-        $('.body__content').fadeOut(redirectDelay);
-
-        // trigger the loader animation
-        $('.loader').animate({width: '100%'}, animationSpeed);
-    }
-
-    /**
-     * Opens a menu accordion section
-     */
-    function openSection(sectionToOpen) {
-        let listToShow = sectionToOpen.find('.sidebar_navigation__list').first();
-
-        // trick to get the actual height
-        listToShow.show().css('visibility', 'hidden')
-
-        const finalHeight = listToShow.height()
-
-        listToShow.height(0).css('visibility', '').animate({height: finalHeight}, animationSpeed, function () {
-            sectionToOpen.addClass('sidebar_navigation__list--item--active');
-        });
-
-        // save the current menu position
-        saveMenuPosition();
-    }
-
-    /**
-     * Closes a menu accordion section
-     */
-    function closeSection(sectionToClose) {
-        // change the icon to the closed position
-        sectionToClose.find('i').removeClass('up');
-
-        // in this case we need to find
-        let listToClose = sectionToClose.find('.sidebar_navigation__list');
-
-        // and close the previously open list
-        listToClose.animate({height: '0'}, animationSpeed, function () {
-            listToClose.hide();
-            listToClose.height('auto');
-            sectionToClose.removeClass('sidebar_navigation__section--open');
-            sectionToClose.removeClass('sidebar_navigation__list--item--active');
-        });
-
-        // save the current menu position
-        saveMenuPosition();
-    }
-
-    /**
-     * Add click actions to the different type of links in the sidebar navigation
-     *
-     * 1. a click in the home option
-     *
-     * 2. a click on any category/section page in the homepage menu
-     *
-     * 3. a click on any inner page navigation
-     */
-    function addClickHandlers() {
-        // if the CMD or CTRL keys are pressed, make links open in new window
-        $('body').keydown(function (e) {
-            if (e.keyCode === 224 || e.keyCode === 17 || e.keyCode === 91 || e.keyCode === 93 || e.ctrlKey) {
-                openNewWindowKeyIsPressed = true;
-            }
-        });
-
-        // when the CMD or CTRL keys are released, links should open in the same page
-        $('body').keyup(function (e) {
-            if (e.keyCode === 224 || e.keyCode === 17 || e.keyCode === 91 || e.keyCode === 93 || e.ctrlKey) {
-                openNewWindowKeyIsPressed = false;
-            }
-        });
-
-        // when clicking any sidebar navigation link
-        $('.sidebar_navigation__link').on('click', function (event) {
-            var self = $(this),
-                // default url to send the user when nothing is defined
-                urlToNavigateTo = '/';
-
-            // if the cmd/ctrl key is pressed, let the new window open, and do not change the current one
-            if (openNewWindowKeyIsPressed) {
-                return;
-            }
-
-            // do not perform the immediate redirect
-            event.preventDefault();
-
-            // if the clicked item is already active/selected, toggle the open/closed status of its children
-            if (self.hasClass('sidebar_navigation__link--active')) {
-                // check if we should open or close the child list
-                var doClose = self.find('i').hasClass('up');
-
-                // find the closest parent list
-                var sectionToToggle = self.closest('.sidebar_navigation__list--item');
-                var listToClose = sectionToToggle.find('.sidebar_navigation__list').first();
-
-                // update the open/close arrow
-                self.find('i').toggleClass('up');
-
-                if (doClose) {
-                    // and close the previously open list
-                    listToClose.animate({height: '0'}, animationSpeed,
-                        function () {
-                            listToClose.hide();
-                            listToClose.height('auto');
-                        }
-                    );
-                } else {
-                    // if it is closed, lets show the corresponding list
-                    var listToShow = listToClose.first(),
-                        finalHeight = listToShow.height();
-
-                    listToShow.height(0).show().animate({height: finalHeight}, animationSpeed,
-                        function () {
-                            listToShow.height('100%');
-                        }
-                    );
-                }
-
-                return false;
-            } else {
-                // trigger fadeout/loader animation
-                switchPageAnimation();
-
-                // unselect current selection
-                $('.sidebar_navigation__link--active').removeClass('sidebar_navigation__link--active');
-
-                // 1. click a category/section page from the homepage
-                if (self.hasClass('sidebar_navigation__link--section')) {
-                    // retrieve data about the category
-                    var categoryToNavigateTo = self.data('nav-category');
-
-                    // and link to send the user to
-                    urlToNavigateTo = self.attr('href');
-
-                    // show the category navigation items we just selected
-                    $('#navigation-' + categoryToNavigateTo).show();
-
-                    // and slide them in
-                    $('.category-nav--hidden').show().animate({left: '0'}, animationSpeed);
-                }
-                // 2. click any inner page navigation
-                else {
-                    // send the user to the selected page
-                    urlToNavigateTo = self.attr('href');
-
-                    var sectionToOpen = '';
-                    var sectionToClose = '';
-
-                    // check if we clicked a link to an item that has children
-                    if (self.parent().hasClass('sidebar_navigation__has-children')) {
-                        // check if this a parent page of the current selected page
-                        if (self.parent().hasClass('sidebar_navigation__section--open')) {
-                            // in this case we should close all the potentially open child sections
-                            sectionToClose = self.parent().find('.sidebar_navigation__section--open').first();
-                            closeSection(sectionToClose);
-                        } else {
-                            // identify the section we are opening
-                            sectionToOpen = self.parent();
-
-                            sectionToClose = $('.sidebar_navigation__list--item.sidebar_navigation__section--open');
-
-                            if (typeof (sectionToClose) !== 'undefined' && sectionToClose.length > 0) {
-                                sectionToClose.each(function () {
-                                    if ($(this).has(sectionToOpen).length === 0) {
-                                        closeSection($(this));
-                                    }
-                                });
-                            }
-
-                            openSection(sectionToOpen);
-                        }
-
-                        // make the current link active
-                        self.addClass('sidebar_navigation__link--active');
-
-                        // update link icon to rotate up
-                        self.find('i').addClass('up');
-                    } else {
-                        sectionToClose = self.closest('.sidebar_navigation__list');
-
-                        // check if we have any section to close
-                        var sectionList = sectionToClose.find('.sidebar_navigation__list--item.sidebar_navigation__section--open');
-
-                        if (typeof (sectionList) !== 'undefined' && sectionList.length === 0) {
-                            sectionList = sectionToClose.find('.sidebar_navigation__list--item.sidebar_navigation__list--item--active');
-                        }
-
-                        if (typeof (sectionList) !== 'undefined' && sectionList.length > 0) {
-                            closeSection(sectionToClose);
-                        }
-
-                        // if we are clicking a parent link, we shouldn't reopen the child list
-                        if (!self.hasClass('sidebar_navigation__section--open')) {
-                            // if it is closed, lets show the corresponding list
-                            let sectionToOpen = self.closest('.sidebar_navigation__list--item');
-
-                            openSection(sectionToOpen);
-                        }
-
-                        // change the arrow icon to make it open
-                        self.find('i').addClass('up');
-
-                        // update the active link in the navigation
-                        $('.sidebar_navigation__link').removeClass('sidebar_navigation__list--item--active sidebar_navigation__link--active');
-                        self.addClass('sidebar_navigation__list--item--active sidebar_navigation__link--active');
-                    }
-                }
-
-                // save the current menu position
-                saveMenuPosition();
-
-                window.setTimeout(function () {
-                    window.location = urlToNavigateTo;
-                }, redirectDelay);
-            }
-        });
-    }
-
-    /**
-     * Actions to be executed on page ready
-     */
-    document.addEventListener('DOMContentLoaded', function () {
-        // hide the 100% page loader
-        $('.loader').removeClass('loader__full');
-
-        // fade in the page content body
-        $('.body__content').fadeIn(redirectDelay);
-
-        // add click handlers to sidebar links
-        addClickHandlers();
-    });
-
-</script>
                     
         <div class="body__main" >
             
@@ -3597,53 +3211,14 @@ $(document).ready(function(){
 
                         <div class="feedback-with-actions">
                                             <div class="feedback-component"></div>
-    <script nonce="7605adfcf934e3d054e71e33e68d24a9" type="text/javascript">
-        window.addEventListener('DOMContentLoaded', function () {
-            new FeedbackComponent( '.feedback-component', {
-                location: 'header',
-                label: 'Was\u0020this\u0020page\u0020helpful\u003F',
-                ttl: 86400000, // 1 day
-                options: {
-                    'positive': {
-                        icon: 'thumbs-up',
-                        title: 'Why\u0020was\u0020this\u0020page\u0020helpful\u0020to\u0020you\u003F',
-                        questions: [
-                                                        'Solved\u0020my\u0020problem' ,                                                         'Easy\u0020to\u0020understand' ,                                                         'Good\u0020example' ,                                                         'Another\u0020reason'                                                     ],
-                        comments: [
-                                                        'Comments\u0020\u0028optional\u0029' ,                                                         'Comments\u0020\u0028optional\u0029' ,                                                         'Comments\u0020\u0028optional\u0029' ,                                                         'Comments\u0020\u0028optional\u0029'                                                     ]
-                    },
-                    'negative': {
-                        icon: 'thumbs-down',
-                        title: 'Why\u0020was\u0020this\u0020page\u0020not\u0020helpful\u0020to\u0020you\u003F',
-                        questions: [
-                                                        'Couldn\u0027t\u0020find\u0020what\u0020I\u0020was\u0020looking\u0020for' ,                                                         'Too\u0020complicated\u0020\/\u0020Too\u0020many\u0020steps' ,                                                         'Unclear\u0020language\u0020or\u0020terminology' ,                                                         'Problem\u0020with\u0020the\u0020code\u0020\/\u0020errors' ,                                                         'Another\u0020reason'                                                     ],
-                        comments: [
-                                                        '' ,                                                         '' ,                                                         '' ,                                                         '' ,                                                         ''                                                     ]
-                    },
-                    'submitted': {
-                        title: 'Thank\u0020you\u0021',
-                        subtitle: 'Your\u0020feedback\u0020helps\u0020us\u0020improve\u0020our\u0020product.',
-                        class: 'feedback-component__modal--center'
-                    }
-                }
-            });
-        });
-    </script>
+    
                 <div class="feedback-with-actions__button" data-component-wrapper="copy-markdown">
                     <copy-markdown></copy-markdown>
                 </div>
             </div>
             
 </div>
-<script nonce="7605adfcf934e3d054e71e33e68d24a9" type="text/javascript">
-    var breadcrumb = new Breadcrumb();
 
-    $(document).ready( function()
-    {
-        breadcrumb.registerHandlers();
-    });
-
-</script>
                         
                                                 
                         
@@ -4673,38 +4248,7 @@ $(document).ready(function(){
                     </article>
 
                                                 <div class="feedback-component__footer"></div>
-    <script nonce="7605adfcf934e3d054e71e33e68d24a9" type="text/javascript">
-        window.addEventListener('DOMContentLoaded', function () {
-            new FeedbackComponent( '.feedback-component__footer', {
-                location: 'footer',
-                label: 'Was\u0020this\u0020page\u0020helpful\u003F',
-                ttl: 86400000, // 1 day
-                options: {
-                    'positive': {
-                        icon: 'thumbs-up',
-                        title: 'Why\u0020was\u0020this\u0020page\u0020helpful\u0020to\u0020you\u003F',
-                        questions: [
-                                                        'Solved\u0020my\u0020problem' ,                                                         'Easy\u0020to\u0020understand' ,                                                         'Good\u0020example' ,                                                         'Another\u0020reason'                                                     ],
-                        comments: [
-                                                        'Comments\u0020\u0028optional\u0029' ,                                                         'Comments\u0020\u0028optional\u0029' ,                                                         'Comments\u0020\u0028optional\u0029' ,                                                         'Comments\u0020\u0028optional\u0029'                                                     ]
-                    },
-                    'negative': {
-                        icon: 'thumbs-down',
-                        title: 'Why\u0020was\u0020this\u0020page\u0020not\u0020helpful\u0020to\u0020you\u003F',
-                        questions: [
-                                                        'Couldn\u0027t\u0020find\u0020what\u0020I\u0020was\u0020looking\u0020for' ,                                                         'Too\u0020complicated\u0020\/\u0020Too\u0020many\u0020steps' ,                                                         'Unclear\u0020language\u0020or\u0020terminology' ,                                                         'Problem\u0020with\u0020the\u0020code\u0020\/\u0020errors' ,                                                         'Another\u0020reason'                                                     ],
-                        comments: [
-                                                        '' ,                                                         '' ,                                                         '' ,                                                         '' ,                                                         ''                                                     ]
-                    },
-                    'submitted': {
-                        title: 'Thank\u0020you\u0021',
-                        subtitle: 'Your\u0020feedback\u0020helps\u0020us\u0020improve\u0020our\u0020product.',
-                        class: 'feedback-component__modal--center'
-                    }
-                }
-            });
-        });
-    </script>
+    
 
     
 
@@ -4824,11 +4368,11 @@ $(document).ready(function(){
 
         
                                                 
-    <script nonce="7605adfcf934e3d054e71e33e68d24a9" src="/assets/9866cb226734a8de5df37a6209abc99e.js" integrity="sha256-zti2XTd+ZxhmLL4REUY9XIDm6N8OzmyYRTBqRA8NfwQ="></script>
+    
 
 
     <div style="display:none">
 <link href="/development-resources/test-cards-and-credentials/test-card-numbers/github-mark.png">
     </div>
-<script nonce="7605adfcf934e3d054e71e33e68d24a9">(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.nonce='7605adfcf934e3d054e71e33e68d24a9';d.innerHTML="window.__CF$cv$params={r:'a6109d519a38929d',t:'MTc5NTc3NzA3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6109d519a38929d',a=document.createElement('script');a.nonce='7605adfcf934e3d054e71e33e68d24a9';a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
