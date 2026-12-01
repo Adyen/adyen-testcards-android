@@ -30,12 +30,7 @@ internal class GetPaymentMethodsUseCase @Inject constructor(
     }
 
     private suspend fun fetchPaymentMethods(): Result<PaymentMethods> = try {
-        Result.success(
-            PaymentMethods(
-                creditCards = paymentMethodRepository.getCreditCards().map { it.toDomain() },
-                paymentMethods = paymentMethodRepository.getPaymentMethods().map { it.toDomain() },
-            ),
-        )
+        Result.success(paymentMethodRepository.getPaymentMethods())
     } catch (e: CancellationException) {
         throw e
     } catch (e: Throwable) {
