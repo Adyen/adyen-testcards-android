@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -86,7 +87,9 @@ private fun StatusMessage(
 @Composable
 internal fun AppVersion(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    context.packageManager.getPackageInfo(context.packageName, 0).versionName?.let { version ->
+    // Looking up the package info is an IPC call, so it is remembered instead of repeated on every recomposition.
+    val versionName = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+    versionName?.let { version ->
         Text("Version: $version", style = MaterialTheme.typography.labelMedium, modifier = modifier)
     }
 }
