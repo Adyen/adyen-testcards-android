@@ -19,7 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -39,6 +41,8 @@ fun AdyenSearchBar(
     val searchBarState = rememberSearchBarState()
     val textFieldState = rememberTextFieldState(query)
     val currentOnQueryChange by rememberUpdatedState(onQueryChange)
+    // Only invalidates when the text switches between empty and non-empty, not on every keystroke.
+    val hasText by remember { computedStateOf { textFieldState.text.isNotEmpty() } }
 
     LaunchedEffect(textFieldState) {
         snapshotFlow { textFieldState.text.toString() }.collect { currentOnQueryChange(it) }
@@ -62,7 +66,7 @@ fun AdyenSearchBar(
                 },
                 trailingIcon = {
                     AnimatedVisibility(
-                        visible = textFieldState.text.isNotEmpty(),
+                        visible = hasText,
                         enter = fadeIn() + scaleIn(),
                         exit = fadeOut() + scaleOut(),
                     ) {
