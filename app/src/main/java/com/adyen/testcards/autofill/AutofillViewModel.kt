@@ -52,7 +52,9 @@ internal class AutofillViewModel @Inject constructor(
         searchUseCase,
         favoriteRepository,
         viewModelScope,
-        filter = ::fillableItems,
+        // The browser starts right away, so fillTargets is passed in here: the compiler then checks that it's
+        // initialized first, instead of the filter reading it later.
+        filter = fillableItems(fillTargets),
     )
 
     val uiState: StateFlow<PaymentMethodsUIState> = browser.uiState
@@ -69,11 +71,11 @@ internal class AutofillViewModel @Inject constructor(
     }
 
     /**
-     * Only keeps the items that can fill at least one of the [fillTargets].
+     * Returns a filter that only keeps the items that can fill at least one of the [targets].
      */
-    private fun fillableItems(paymentMethods: CombinedPaymentMethods): CombinedPaymentMethods {
-        fun TestDataItem.canFill() = AutofillFieldMapping.values(this, fillTargets).isNotEmpty()
-        return CombinedPaymentMethods(
+    private fun fillableItems(targets: Set<AutofillTarget>) = { paymentMethods: CombinedPaymentMethods ->
+        fun TestDataItem.canFill() = AutofillFieldMapping.values(this, targets).isNotEmpty()
+        CombinedPaymentMethods(
             favoriteCreditCards = paymentMethods.favoriteCreditCards.filter { it.canFill() },
             favoriteEntries = paymentMethods.favoriteEntries.filter { it.canFill() },
             creditCards = paymentMethods.creditCards.mapNotNull { group ->
