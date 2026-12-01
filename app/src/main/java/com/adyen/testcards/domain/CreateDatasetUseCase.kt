@@ -10,70 +10,23 @@ import javax.inject.Inject
 
 internal class CreateDatasetUseCase @Inject constructor() {
 
-    fun createDataset(item: TestDataItem, parsedStructure: ParsedStructure): Dataset = when (item) {
-        is CreditCard -> createCreditCardDataset(item, parsedStructure)
-        is PaymentMethodEntry -> createPaymentMethodEntryDataset(item, parsedStructure)
-    }
-
-    private fun createCreditCardDataset(card: CreditCard, parsedStructure: ParsedStructure): Dataset {
+    fun createDataset(item: TestDataItem, parsedStructure: ParsedStructure): Dataset {
         val datasetBuilder = Dataset.Builder()
 
-        with(parsedStructure) {
-            creditCardNumberId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(card.number.replaceSpaces()))
-            }
-            creditCardExpiryDateId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(card.expiryDate))
-            }
-            creditCardSecurityCodeId?.let {
-                datasetBuilder.setValueCompat(it, AutofillValue.forText(card.securityCode))
-            }
-        }
-
-        return datasetBuilder.build()
-    }
-
-    private fun createPaymentMethodEntryDataset(entry: PaymentMethodEntry, parsedStructure: ParsedStructure): Dataset {
-        val datasetBuilder = Dataset.Builder()
-
-        AutofillFieldMapping.values(entry, AutofillTarget.entries.toSet()).forEach { (target, value) ->
+        AutofillFieldMapping.values(item, parsedStructure.targets()).forEach { (target, value) ->
             val autofillId = parsedStructure.autofillIdFor(target) ?: return@forEach
-            val text = if (target == AutofillTarget.GIFT_CARD_NUMBER) value.replaceSpaces() else value
-            datasetBuilder.setValueCompat(autofillId, AutofillValue.forText(text))
+            datasetBuilder.setValueCompat(autofillId, AutofillValue.forText(value))
         }
 
         return datasetBuilder.build()
     }
 
-    private fun ParsedStructure.autofillIdFor(target: AutofillTarget): AutofillId? = when (target) {
-        AutofillTarget.GIFT_CARD_NUMBER -> giftCardNumberId
-        AutofillTarget.GIFT_CARD_PIN -> giftCardPinId
-        AutofillTarget.UPI_VPA -> upiVpaId
-        AutofillTarget.USERNAME -> usernameId
-        AutofillTarget.PASSWORD -> passwordId
-    }
-
-    private fun Dataset.Builder.setValueCompat(
-        id: AutofillId,
-        autofillValue: AutofillValue?
-    ): Dataset.Builder {
+    private fun Dataset.Builder.setValueCompat(id: AutofillId, autofillValue: AutofillValue) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            setField(
-                id,
-                autofillValue?.let {
-                    Field.Builder()
-                        .setValue(it)
-                        .build()
-                },
-            )
+            setField(id, Field.Builder().setValue(autofillValue).build())
         } else {
             @Suppress("DEPRECATION")
             setValue(id, autofillValue)
         }
-        return this
-    }
-
-    private fun String.replaceSpaces(): String {
-        return this.replace(" ", "")
     }
 }

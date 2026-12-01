@@ -2,6 +2,7 @@ package com.adyen.testcards.autofill
 
 import android.os.Parcelable
 import android.view.autofill.AutofillId
+import com.adyen.testcards.domain.AutofillTarget
 import kotlinx.parcelize.Parcelize
 
 /**
@@ -19,14 +20,21 @@ internal data class ParsedStructure(
     val passwordId: AutofillId? = null,
 ) : Parcelable {
 
-    fun allIds() = listOfNotNull(
-        creditCardNumberId,
-        creditCardExpiryDateId,
-        creditCardSecurityCodeId,
-        giftCardNumberId,
-        giftCardPinId,
-        upiVpaId,
-        usernameId,
-        passwordId,
-    )
+    fun autofillIdFor(target: AutofillTarget): AutofillId? = when (target) {
+        AutofillTarget.CREDIT_CARD_NUMBER -> creditCardNumberId
+        AutofillTarget.CREDIT_CARD_EXPIRY_DATE -> creditCardExpiryDateId
+        AutofillTarget.CREDIT_CARD_SECURITY_CODE -> creditCardSecurityCodeId
+        AutofillTarget.GIFT_CARD_NUMBER -> giftCardNumberId
+        AutofillTarget.GIFT_CARD_PIN -> giftCardPinId
+        AutofillTarget.UPI_VPA -> upiVpaId
+        AutofillTarget.USERNAME -> usernameId
+        AutofillTarget.PASSWORD -> passwordId
+    }
+
+    /**
+     * The targets that the form has a field for.
+     */
+    fun targets(): Set<AutofillTarget> = AutofillTarget.entries.filterTo(mutableSetOf()) { autofillIdFor(it) != null }
+
+    fun allIds(): List<AutofillId> = AutofillTarget.entries.mapNotNull { autofillIdFor(it) }
 }

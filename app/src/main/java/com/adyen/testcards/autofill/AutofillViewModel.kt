@@ -6,10 +6,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adyen.testcards.data.FavoriteRepository
 import com.adyen.testcards.domain.AutofillFieldMapping
+import com.adyen.testcards.domain.AutofillTarget
 import com.adyen.testcards.domain.CombinedPaymentMethods
 import com.adyen.testcards.domain.CreateDatasetUseCase
 import com.adyen.testcards.domain.GetPaymentMethodsUseCase
-import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.PaymentMethodType
 import com.adyen.testcards.domain.SearchUseCase
 import com.adyen.testcards.domain.TestDataItem
@@ -36,7 +36,13 @@ internal class AutofillViewModel @Inject constructor(
         requireNotNull(AutofillActivity.getParsedStructure(savedStateHandle[AutofillActivity.EXTRA_BUNDLE])) {
             "AutofillActivity was started without a parsed structure"
         }
-    private val detectedPaymentMethod = detectPaymentMethod()
+
+    // The form's fields of the first payment method type that the form has fields for.
+    private val fillTargets: Set<AutofillTarget> = parsedStructure.targets().let { formTargets ->
+        PaymentMethodType.entries
+            .firstNotNullOfOrNull { type -> type.autofillTargets.intersect(formTargets).takeIf { it.isNotEmpty() } }
+            .orEmpty()
+    }
 
     private val _dataset = MutableSharedFlow<Dataset>()
     val dataset = _dataset.asSharedFlow()
@@ -63,47 +69,21 @@ internal class AutofillViewModel @Inject constructor(
     }
 
     /**
-     * Only keeps the items of the detected payment method that can fill the form.
+     * Only keeps the items that can fill at least one of the [fillTargets].
      */
-    private fun fillableItems(paymentMethods: CombinedPaymentMethods): CombinedPaymentMethods =
-        when (detectedPaymentMethod) {
-            PaymentMethodType.CREDIT_CARD -> CombinedPaymentMethods(
-                favoriteCreditCards = paymentMethods.favoriteCreditCards,
-                creditCards = paymentMethods.creditCards,
-            )
-
-            PaymentMethodType.UNKNOWN -> paymentMethods
-
-            else -> {
-                val targets = detectedPaymentMethod.autofillTargets
-                fun PaymentMethodEntry.canFill() = AutofillFieldMapping.values(this, targets).isNotEmpty()
-                CombinedPaymentMethods(
-                    favoriteEntries = paymentMethods.favoriteEntries.filter { it.canFill() },
-                    paymentMethods = paymentMethods.paymentMethods.mapNotNull { method ->
-                        val entries = method.entries.filter { it.canFill() }
-                        method.copy(entries = entries).takeIf { entries.isNotEmpty() }
-                    },
-                )
-            }
-        }
-
-    private fun detectPaymentMethod(): PaymentMethodType {
-        return with(parsedStructure) {
-            when {
-                creditCardNumberId != null ||
-                    creditCardExpiryDateId != null ||
-                    creditCardSecurityCodeId != null -> PaymentMethodType.CREDIT_CARD
-
-                giftCardNumberId != null ||
-                    giftCardPinId != null -> PaymentMethodType.GIFT_CARD
-
-                upiVpaId != null -> PaymentMethodType.UPI
-
-                usernameId != null ||
-                    passwordId != null -> PaymentMethodType.USERNAME_PASSWORD
-
-                else -> PaymentMethodType.UNKNOWN
-            }
-        }
+    private fun fillableItems(paymentMethods: CombinedPaymentMethods): CombinedPaymentMethods {
+        fun TestDataItem.canFill() = AutofillFieldMapping.values(this, fillTargets).isNotEmpty()
+        return CombinedPaymentMethods(
+            favoriteCreditCards = paymentMethods.favoriteCreditCards.filter { it.canFill() },
+            favoriteEntries = paymentMethods.favoriteEntries.filter { it.canFill() },
+            creditCards = paymentMethods.creditCards.mapNotNull { group ->
+                val items = group.items.filter { it.canFill() }
+                group.copy(items = items).takeIf { items.isNotEmpty() }
+            },
+            paymentMethods = paymentMethods.paymentMethods.mapNotNull { method ->
+                val entries = method.entries.filter { it.canFill() }
+                method.copy(entries = entries).takeIf { entries.isNotEmpty() }
+            },
+        )
     }
 }

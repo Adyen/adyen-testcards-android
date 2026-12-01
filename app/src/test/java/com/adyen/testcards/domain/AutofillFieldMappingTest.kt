@@ -83,4 +83,34 @@ class AutofillFieldMappingTest {
 
         assertTrue(values.isEmpty())
     }
+
+    private val card = CreditCard("4111 1111 4555 1142", "03/30", "737", "NL", is3DS = false)
+
+    @Test
+    fun `fills card number without spaces, expiry date and security code`() {
+        val values = AutofillFieldMapping.values(card, AutofillTarget.entries.toSet())
+
+        assertEquals(
+            mapOf(
+                AutofillTarget.CREDIT_CARD_NUMBER to "4111111145551142",
+                AutofillTarget.CREDIT_CARD_EXPIRY_DATE to "03/30",
+                AutofillTarget.CREDIT_CARD_SECURITY_CODE to "737",
+            ),
+            values,
+        )
+    }
+
+    @Test
+    fun `does not fill the security code of cards without one`() {
+        val values = AutofillFieldMapping.values(card.copy(securityCode = null), AutofillTarget.entries.toSet())
+
+        assertEquals(setOf(AutofillTarget.CREDIT_CARD_NUMBER, AutofillTarget.CREDIT_CARD_EXPIRY_DATE), values.keys)
+    }
+
+    @Test
+    fun `only returns requested card targets`() {
+        val values = AutofillFieldMapping.values(card, setOf(AutofillTarget.CREDIT_CARD_SECURITY_CODE))
+
+        assertEquals(mapOf(AutofillTarget.CREDIT_CARD_SECURITY_CODE to "737"), values)
+    }
 }
