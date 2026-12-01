@@ -8,6 +8,7 @@ import com.adyen.testcards.domain.FavoriteItemUseCase
 import com.adyen.testcards.domain.GetPaymentMethodsUseCase
 import com.adyen.testcards.domain.SearchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -62,6 +63,8 @@ internal class MainViewModel @Inject constructor(
 
     private var backupPaymentMethods = viewModelState.value.paymentMethods
 
+    private var searchJob: Job? = null
+
     init {
         viewModelScope.launch {
             getPaymentMethodsUseCase.load()
@@ -70,7 +73,9 @@ internal class MainViewModel @Inject constructor(
 
     fun onQueryChange(query: String) {
         viewModelState.update { it.copy(query = query) }
-        viewModelScope.launch {
+        // Otherwise a slower search for an older query could finish last and overwrite the results.
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
             searchResults.update {
                 if (query.isNotBlank()) {
                     CombinedPaymentMethods(
