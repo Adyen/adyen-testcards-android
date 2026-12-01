@@ -28,6 +28,21 @@ Open the app for the first time and it will prompt you to configure the Adyen Te
 > 1. Open Chrome and go to `chrome://flags#enable-autofill-virtual-view-structure`
 > 2. Enable the flag and restart Chrome
 
+## Test data
+The test cards and credentials are bundled with the app in [`test-data.json`](app/src/main/assets/test-data.json). The file is generated from the Adyen docs:
+- [Test card numbers](https://docs.adyen.com/development-resources/test-cards-and-credentials/test-card-numbers)
+- [Alternative payment method credentials](https://docs.adyen.com/development-resources/test-cards-and-credentials/alternative-payment-method-credentials)
+
+To update it, run:
+```shell
+./gradlew updateTestData
+```
+The task fails instead of writing the file when the result looks broken, for example when a section that was there before disappears. If a section was removed from the docs on purpose, run `./gradlew updateTestData -PallowRemovals`.
+
+Credentials that are not on the docs pages, such as the UPI virtual payment addresses, are kept in [`data/manual.json`](data/manual.json) and merged into the generated file.
+
+A [scheduled workflow](.github/workflows/sync_test_data.yml) runs the update on the first day of every month and opens a pull request when the docs changed.
+
 ## Support
 If you have a feature request, or spotted a bug or a technical problem, create a GitHub issue.
 

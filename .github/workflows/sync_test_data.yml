@@ -1,0 +1,71 @@
+name: Sync test data
+
+on:
+  schedule:
+    # 06:00 UTC on the first day of every month.
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync test data from Adyen docs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 17
+
+      - name: Gradle cache
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: true
+
+      - name: Update test data
+        id: update
+        run: |
+          ./gradlew -q updateTestData | tee "$RUNNER_TEMP/summary.txt"
+          delimiter="summary_$(openssl rand -hex 8)"
+          {
+            echo "summary<<$delimiter"
+            cat "$RUNNER_TEMP/summary.txt"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Run check
+        run: ./gradlew check
+
+      - name: Create pull request
+        # v8.1.1
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+        with:
+          branch: sync/test-data
+          delete-branch: true
+          add-paths: app/src/main/assets/test-data.json
+          commit-message: Update test data from Adyen docs
+          title: Update test data from Adyen docs
+          body: |
+            Monthly sync of the bundled test data with the Adyen docs:
+            - https://docs.adyen.com/development-resources/test-cards-and-credentials/test-card-numbers
+            - https://docs.adyen.com/development-resources/test-cards-and-credentials/alternative-payment-method-credentials
+
+            ```
+            ${{ steps.update.outputs.summary }}
+            ```
+
+            `./gradlew check` passed in the workflow run that created this PR. Checks from other workflows do not run
+            automatically on PRs opened by GitHub Actions.
