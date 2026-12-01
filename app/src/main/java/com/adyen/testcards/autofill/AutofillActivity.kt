@@ -3,7 +3,6 @@ package com.adyen.testcards.autofill
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.service.autofill.Dataset
 import android.view.autofill.AutofillManager
@@ -66,13 +65,14 @@ internal class AutofillActivity : ComponentActivity() {
                 putExtra(EXTRA_BUNDLE, bundle)
             }
 
-            val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_CANCEL_CURRENT
-            } else {
-                PendingIntent.FLAG_CANCEL_CURRENT
-            }
-
-            return PendingIntent.getActivity(context, requestCode, intent, flags)
+            // Immutable, because the app being autofilled launches it. The extras the system adds (such as the assist
+            // structure) are not needed, since the structure is already parsed by the service.
+            return PendingIntent.getActivity(
+                context,
+                requestCode,
+                intent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_CANCEL_CURRENT,
+            )
         }
     }
 }
