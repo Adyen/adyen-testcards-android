@@ -6,7 +6,6 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 internal data class ParsedStructure(
-    var applicationId: String? = null,
     var creditCardNumberId: AutofillId? = null,
     var creditCardExpiryDateId: AutofillId? = null,
     var creditCardSecurityCodeId: AutofillId? = null,

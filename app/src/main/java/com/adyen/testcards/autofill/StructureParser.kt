@@ -22,10 +22,7 @@ internal class StructureParser {
                     if (Log.isLoggable(TAG, Log.DEBUG)) Log.d(TAG, "Application ID ignored: $applicationId")
                 }
 
-                else -> {
-                    result.applicationId = applicationId
-                    parseNode(node.rootViewNode, result)
-                }
+                else -> parseNode(node.rootViewNode, result)
             }
         }
 
