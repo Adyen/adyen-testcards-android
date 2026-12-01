@@ -33,7 +33,6 @@
             android:name=".autofill.AutofillActivity"
             android:excludeFromRecents="true"
             android:exported="false"
-            android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Adyen.Translucent" />
 
