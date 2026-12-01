@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.adyen.testcards.R
 
 @Composable
-fun AdyenSearchBar(
+internal fun AdyenSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,

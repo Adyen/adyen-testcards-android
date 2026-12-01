@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
  * Menu to copy one of the [items] (label to value) to the clipboard. [items] is only called while the menu is shown.
  */
 @Composable
-fun CopyMenu(
+internal fun CopyMenu(
     expanded: Boolean,
     items: () -> Map<String, String>,
     onDismissRequest: () -> Unit,

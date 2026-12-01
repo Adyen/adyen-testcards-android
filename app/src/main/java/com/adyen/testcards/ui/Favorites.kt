@@ -12,7 +12,7 @@ import com.adyen.testcards.domain.CreditCard
 import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.TestDataItem
 
-fun LazyListScope.favoritesSection(
+internal fun LazyListScope.favoritesSection(
     creditCards: List<CreditCard>,
     entries: List<PaymentMethodEntry>,
     onFavoriteClick: (TestDataItem, Boolean) -> Unit,
