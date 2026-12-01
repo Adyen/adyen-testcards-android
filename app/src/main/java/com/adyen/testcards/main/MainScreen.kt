@@ -7,6 +7,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -75,7 +76,7 @@ private fun MainScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(16.dp),
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
                 AdyenSearchBar(
                     query = uiState.query,
@@ -84,7 +85,7 @@ private fun MainScreen(
                 )
             }
         },
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) { innerPadding ->
         Box(
             modifier = Modifier
@@ -138,7 +139,10 @@ private fun MainContent(
     uiState: MainUIState.Content,
     onFavoriteClick: (Any, Boolean) -> Unit,
 ) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+        modifier = Modifier.fillMaxSize(),
+    ) {
         val paymentMethods = uiState.paymentMethods
 
         if (paymentMethods.hasFavorites()) {

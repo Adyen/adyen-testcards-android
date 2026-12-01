@@ -3,6 +3,7 @@ package com.adyen.testcards.autofill
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -61,6 +62,7 @@ private fun AutofillScreen(
         onDismissRequest = { onDismiss() },
         sheetState = modalBottomSheetState,
         dragHandle = { BottomSheetDefaults.DragHandle() },
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -88,7 +90,10 @@ private fun AutofillContent(
     onFavoriteClick: (Any, Boolean) -> Unit,
     onPaymentMethodClick: (Any) -> Unit,
 ) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+        modifier = Modifier.fillMaxSize(),
+    ) {
         val paymentMethods = uiState.paymentMethods
 
         if (paymentMethods.hasFavorites()) {
