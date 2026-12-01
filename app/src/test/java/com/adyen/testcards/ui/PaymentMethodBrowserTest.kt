@@ -84,12 +84,11 @@ class PaymentMethodBrowserTest {
     }
 
     @Test
-    fun `shows the empty state when nothing matches`() = runBlocking {
+    fun `shows the empty state when nothing matches`() = runBlocking<Unit> {
         val browser = browser()
         browser.onQueryChange("nothing matches this")
 
         browser.awaitState { it == PaymentMethodsUIState.Empty("nothing matches this") }
-        Unit
     }
 
     @Test
@@ -104,7 +103,7 @@ class PaymentMethodBrowserTest {
     }
 
     @Test
-    fun `updates the search results when a favorite changes`() = runBlocking {
+    fun `updates the search results when a favorite changes`() = runBlocking<Unit> {
         val browser = browser()
         browser.onQueryChange("bacs")
         val entry = browser.awaitContent("bacs").paymentMethods.paymentMethods.single().entries.single()
@@ -116,16 +115,13 @@ class PaymentMethodBrowserTest {
             state is PaymentMethodsUIState.Content &&
                 state.paymentMethods.paymentMethods.single().entries.single().isFavorite
         }
-        Unit
     }
 
     @Test
-    fun `searches the filtered payment methods`() = runBlocking {
+    fun `searches the filtered payment methods`() = runBlocking<Unit> {
         val browser = browser(filter = { it.copy(favoriteCreditCards = emptyList(), creditCards = emptyList()) })
         browser.onQueryChange("4111 1111 4555 1142")
 
-        val state = browser.awaitState { it !is PaymentMethodsUIState.Loading && it.query == "4111 1111 4555 1142" }
-
-        assertTrue((state as? PaymentMethodsUIState.Content)?.paymentMethods?.creditCards.isNullOrEmpty())
+        browser.awaitState { it == PaymentMethodsUIState.Empty("4111 1111 4555 1142") }
     }
 }

@@ -10,6 +10,8 @@ class AutofillFieldMappingTest {
 
     private val paymentMethods = runBlocking { BundledTestData.getTestData().paymentMethods.map { it.toDomain() } }
 
+    private val card = CreditCard("4111 1111 4555 1142", "03/30", "737", "NL", is3DS = false)
+
     private fun entryWithValue(value: String) =
         paymentMethods.flatMap { it.entries }.first { entry -> entry.fields.any { it.value == value } }
 
@@ -83,8 +85,6 @@ class AutofillFieldMappingTest {
 
         assertTrue(values.isEmpty())
     }
-
-    private val card = CreditCard("4111 1111 4555 1142", "03/30", "737", "NL", is3DS = false)
 
     @Test
     fun `fills card number without spaces, expiry date and security code`() {
