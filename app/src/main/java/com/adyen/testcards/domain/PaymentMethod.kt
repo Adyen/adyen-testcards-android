@@ -18,7 +18,7 @@ data class PaymentMethodEntry(
     @DrawableRes val icon: Int,
     val isFavorite: Boolean = false,
     val showIcon: Boolean = false,
-) {
+) : TestDataItem {
 
     fun toSearchString(): String = (listOfNotNull(context) + fields.map { it.value }).joinToString(" ")
 }

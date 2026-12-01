@@ -7,6 +7,7 @@ import com.adyen.testcards.domain.CombinedPaymentMethods
 import com.adyen.testcards.domain.FavoriteItemUseCase
 import com.adyen.testcards.domain.GetPaymentMethodsUseCase
 import com.adyen.testcards.domain.SearchUseCase
+import com.adyen.testcards.domain.TestDataItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -89,7 +90,7 @@ internal class MainViewModel @Inject constructor(
         }
     }
 
-    fun onFavoriteClick(item: Any, isFavorite: Boolean) {
+    fun onFavoriteClick(item: TestDataItem, isFavorite: Boolean) {
         viewModelScope.launch {
             if (isFavorite) {
                 favoriteItemUseCase.favorite(item)

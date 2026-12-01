@@ -13,6 +13,7 @@ import com.adyen.testcards.domain.GetPaymentMethodsUseCase
 import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.PaymentMethodType
 import com.adyen.testcards.domain.SearchUseCase
+import com.adyen.testcards.domain.TestDataItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -134,7 +135,7 @@ internal class AutofillViewModel @Inject constructor(
         }
     }
 
-    fun onFavoriteClick(item: Any, isFavorite: Boolean) {
+    fun onFavoriteClick(item: TestDataItem, isFavorite: Boolean) {
         viewModelScope.launch {
             if (isFavorite) {
                 favoriteItemUseCase.favorite(item)
@@ -144,7 +145,7 @@ internal class AutofillViewModel @Inject constructor(
         }
     }
 
-    fun onPaymentMethodClick(item: Any) {
+    fun onPaymentMethodClick(item: TestDataItem) {
         val dataset = createDatasetUseCase.createDataset(item, parsedStructure)
         viewModelScope.launch {
             _dataset.emit(dataset)

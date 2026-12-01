@@ -16,7 +16,7 @@ data class CreditCard(
     val is3DS: Boolean,
     val isFavorite: Boolean = false,
     @DrawableRes val icon: Int? = null,
-) {
+) : TestDataItem {
 
     fun toSearchString(): String = "$number $expiryDate ${securityCode.orEmpty()} ${issuingCountry.orEmpty()}"
 }

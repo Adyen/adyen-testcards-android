@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.adyen.testcards.domain.TestDataItem
 import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.AppVersion
 import com.adyen.testcards.ui.EmptyState
@@ -64,7 +65,7 @@ internal fun MainScreen(
 private fun MainScreen(
     uiState: MainUIState,
     onQueryChange: (String) -> Unit,
-    onFavoriteClick: (Any, Boolean) -> Unit,
+    onFavoriteClick: (TestDataItem, Boolean) -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -142,7 +143,7 @@ private fun MainScreen(
 @Composable
 private fun MainContent(
     uiState: MainUIState.Content,
-    onFavoriteClick: (Any, Boolean) -> Unit,
+    onFavoriteClick: (TestDataItem, Boolean) -> Unit,
     innerPadding: PaddingValues,
 ) {
     // The insets go into the content padding, so the list scrolls behind the system bars instead of being clipped.

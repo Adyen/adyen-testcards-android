@@ -10,10 +10,9 @@ import javax.inject.Inject
 
 internal class CreateDatasetUseCase @Inject constructor() {
 
-    fun createDataset(input: Any, parsedStructure: ParsedStructure): Dataset = when (input) {
-        is CreditCard -> createCreditCardDataset(input, parsedStructure)
-        is PaymentMethodEntry -> createPaymentMethodEntryDataset(input, parsedStructure)
-        else -> error("Unknown input: $input")
+    fun createDataset(item: TestDataItem, parsedStructure: ParsedStructure): Dataset = when (item) {
+        is CreditCard -> createCreditCardDataset(item, parsedStructure)
+        is PaymentMethodEntry -> createPaymentMethodEntryDataset(item, parsedStructure)
     }
 
     private fun createCreditCardDataset(card: CreditCard, parsedStructure: ParsedStructure): Dataset {

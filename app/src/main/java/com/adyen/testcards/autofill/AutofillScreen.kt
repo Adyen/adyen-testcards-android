@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.adyen.testcards.domain.TestDataItem
 import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.EmptyState
 import com.adyen.testcards.ui.ErrorState
@@ -45,8 +46,8 @@ private fun AutofillScreen(
     uiState: AutofillUIState,
     onDismiss: () -> Unit,
     onQueryChange: (String) -> Unit,
-    onFavoriteClick: (Any, Boolean) -> Unit,
-    onPaymentMethodClick: (Any) -> Unit,
+    onFavoriteClick: (TestDataItem, Boolean) -> Unit,
+    onPaymentMethodClick: (TestDataItem) -> Unit,
 ) {
     val modalBottomSheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
 
@@ -87,8 +88,8 @@ private fun AutofillScreen(
 @Composable
 private fun AutofillContent(
     uiState: AutofillUIState.Content,
-    onFavoriteClick: (Any, Boolean) -> Unit,
-    onPaymentMethodClick: (Any) -> Unit,
+    onFavoriteClick: (TestDataItem, Boolean) -> Unit,
+    onPaymentMethodClick: (TestDataItem) -> Unit,
 ) {
     PaymentMethodList(
         paymentMethods = uiState.paymentMethods,
