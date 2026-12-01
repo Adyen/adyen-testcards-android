@@ -27,12 +27,14 @@ internal fun PaymentMethodsContent(
     uiState: PaymentMethodsUIState,
     onFavoriteClick: (TestDataItem, Boolean) -> Unit,
     contentPadding: PaddingValues,
+    modifier: Modifier = Modifier,
     onItemClick: ((TestDataItem) -> Unit)? = null,
     footer: (@Composable (Modifier) -> Unit)? = null,
 ) {
     // Keyed on the kind of state, so the list only fades when it appears or switches to the empty or error state.
     AnimatedContent(
         targetState = uiState,
+        modifier = modifier,
         contentKey = { it::class },
         transitionSpec = { fadeThrough() },
         label = "paymentMethods",
