@@ -4,20 +4,20 @@ import android.os.Parcelable
 import android.view.autofill.AutofillId
 import kotlinx.parcelize.Parcelize
 
+/**
+ * The fields of a form that can be autofilled, as found by [StructureParser].
+ */
 @Parcelize
 internal data class ParsedStructure(
-    var creditCardNumberId: AutofillId? = null,
-    var creditCardExpiryDateId: AutofillId? = null,
-    var creditCardSecurityCodeId: AutofillId? = null,
-    var giftCardNumberId: AutofillId? = null,
-    var giftCardPinId: AutofillId? = null,
-    var upiVpaId: AutofillId? = null,
-    var usernameId: AutofillId? = null,
-    var usernameCandidate: AutofillId? = null,
-    var passwordId: AutofillId? = null,
+    val creditCardNumberId: AutofillId? = null,
+    val creditCardExpiryDateId: AutofillId? = null,
+    val creditCardSecurityCodeId: AutofillId? = null,
+    val giftCardNumberId: AutofillId? = null,
+    val giftCardPinId: AutofillId? = null,
+    val upiVpaId: AutofillId? = null,
+    val usernameId: AutofillId? = null,
+    val passwordId: AutofillId? = null,
 ) : Parcelable {
-
-    fun isValid() = allIds().isNotEmpty()
 
     fun allIds() = listOfNotNull(
         creditCardNumberId,

@@ -5,12 +5,13 @@ import android.app.assist.AssistStructure.ViewNode
 import android.text.InputType
 import android.util.Log
 import android.view.View
+import android.view.autofill.AutofillId
 import androidx.autofill.HintConstants
 
 internal class StructureParser {
 
     fun parse(structure: AssistStructure): ParsedStructure? {
-        val result = ParsedStructure()
+        val result = ParsedStructureBuilder()
 
         for (i in 0 until structure.windowNodeCount) {
             val node = structure.getWindowNodeAt(i)
@@ -27,18 +28,10 @@ internal class StructureParser {
             }
         }
 
-        if (result.usernameId == null && result.passwordId != null) {
-            result.usernameId = result.usernameCandidate
-        }
-
-        return if (result.isValid()) {
-            result
-        } else {
-            null
-        }
+        return result.build().takeIf { it.allIds().isNotEmpty() }
     }
 
-    private fun parseNode(node: ViewNode, result: ParsedStructure) {
+    private fun parseNode(node: ViewNode, result: ParsedStructureBuilder) {
         if (node.visibility == View.VISIBLE) {
             if (node.autofillId != null) {
                 if (!node.autofillHints.isNullOrEmpty()) {
@@ -56,7 +49,7 @@ internal class StructureParser {
         }
     }
 
-    private fun parseNodeByAutofillHint(node: ViewNode, result: ParsedStructure) {
+    private fun parseNodeByAutofillHint(node: ViewNode, result: ParsedStructureBuilder) {
         node.autofillHints?.forEach { hint ->
             when (fieldForHint(hint)) {
                 HintField.USERNAME -> {
@@ -86,7 +79,7 @@ internal class StructureParser {
         }
     }
 
-    private fun parseNodeByHtmlInfo(node: ViewNode, result: ParsedStructure) {
+    private fun parseNodeByHtmlInfo(node: ViewNode, result: ParsedStructureBuilder) {
         val htmlInfo = node.htmlInfo
         if (htmlInfo?.tag?.lowercase() == "input") {
             htmlInfo.attributes?.forEach { attrPair ->
@@ -113,7 +106,7 @@ internal class StructureParser {
         }
     }
 
-    private fun parseNodeByInputType(node: ViewNode, result: ParsedStructure) {
+    private fun parseNodeByInputType(node: ViewNode, result: ParsedStructureBuilder) {
         when (node.inputType and InputType.TYPE_MASK_CLASS) {
             InputType.TYPE_CLASS_TEXT -> parseByInputTypeText(node, result)
             InputType.TYPE_CLASS_NUMBER -> parseByInputTypeNumber(node, result)
@@ -121,7 +114,7 @@ internal class StructureParser {
         }
     }
 
-    private fun parseByInputTypeText(node: ViewNode, result: ParsedStructure) {
+    private fun parseByInputTypeText(node: ViewNode, result: ParsedStructureBuilder) {
         when (node.inputType and InputType.TYPE_MASK_VARIATION) {
             InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,
             InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS -> {
@@ -145,7 +138,7 @@ internal class StructureParser {
         }
     }
 
-    private fun parseByInputTypeNumber(node: ViewNode, result: ParsedStructure) {
+    private fun parseByInputTypeNumber(node: ViewNode, result: ParsedStructureBuilder) {
         when (node.inputType and InputType.TYPE_MASK_VARIATION) {
             InputType.TYPE_NUMBER_VARIATION_NORMAL -> {
                 if (result.usernameCandidate == null) {
@@ -159,7 +152,7 @@ internal class StructureParser {
         }
     }
 
-    private fun parseByInputTypeNull(node: ViewNode, result: ParsedStructure) {
+    private fun parseByInputTypeNull(node: ViewNode, result: ParsedStructureBuilder) {
         when (node.className) {
             EDIT_TEXT_CLASSNAME,
             APP_COMPAT_EDIT_TEXT_CLASSNAME -> {
@@ -232,6 +225,37 @@ internal class StructureParser {
             }
         }
     }
+}
+
+/**
+ * Collects the fields while [StructureParser] walks through the nodes. Which field a node is taken for can depend on
+ * the fields found before it, for example whether a password field was already found.
+ */
+private class ParsedStructureBuilder {
+    var creditCardNumberId: AutofillId? = null
+    var creditCardExpiryDateId: AutofillId? = null
+    var creditCardSecurityCodeId: AutofillId? = null
+    var giftCardNumberId: AutofillId? = null
+    var giftCardPinId: AutofillId? = null
+    var upiVpaId: AutofillId? = null
+    var usernameId: AutofillId? = null
+
+    /**
+     * A field that might be the username, used when a password field but no username field was found.
+     */
+    var usernameCandidate: AutofillId? = null
+    var passwordId: AutofillId? = null
+
+    fun build() = ParsedStructure(
+        creditCardNumberId = creditCardNumberId,
+        creditCardExpiryDateId = creditCardExpiryDateId,
+        creditCardSecurityCodeId = creditCardSecurityCodeId,
+        giftCardNumberId = giftCardNumberId,
+        giftCardPinId = giftCardPinId,
+        upiVpaId = upiVpaId,
+        usernameId = usernameId ?: usernameCandidate.takeIf { passwordId != null },
+        passwordId = passwordId,
+    )
 }
 
 /**
