@@ -6,10 +6,12 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adyen.testcards.domain.AutofillFieldMapping
 import com.adyen.testcards.domain.CombinedPaymentMethods
 import com.adyen.testcards.domain.CreateDatasetUseCase
 import com.adyen.testcards.domain.FavoriteItemUseCase
 import com.adyen.testcards.domain.GetPaymentMethodsUseCase
+import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.PaymentMethodType
 import com.adyen.testcards.domain.SearchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -61,22 +63,19 @@ internal class AutofillViewModel @Inject constructor(
                         creditCards = combinedPaymentMethods.creditCards,
                     )
 
-                    PaymentMethodType.GIFT_CARD -> CombinedPaymentMethods(
-                        favoriteGiftCards = combinedPaymentMethods.favoriteGiftCards,
-                        giftCards = combinedPaymentMethods.giftCards,
-                    )
-
-                    PaymentMethodType.UPI -> CombinedPaymentMethods(
-                        favoriteUPIs = combinedPaymentMethods.favoriteUPIs,
-                        upis = combinedPaymentMethods.upis,
-                    )
-
-                    PaymentMethodType.USERNAME_PASSWORD -> CombinedPaymentMethods(
-                        favoriteUsernamePasswords = combinedPaymentMethods.favoriteUsernamePasswords,
-                        usernamePasswords = combinedPaymentMethods.usernamePasswords,
-                    )
-
                     PaymentMethodType.UNKNOWN -> combinedPaymentMethods
+
+                    else -> {
+                        val targets = detectedPaymentMethod.autofillTargets
+                        fun PaymentMethodEntry.canFill() = AutofillFieldMapping.values(this, targets).isNotEmpty()
+                        CombinedPaymentMethods(
+                            favoriteEntries = combinedPaymentMethods.favoriteEntries.filter { it.canFill() },
+                            paymentMethods = combinedPaymentMethods.paymentMethods.mapNotNull { method ->
+                                val entries = method.entries.filter { it.canFill() }
+                                method.copy(entries = entries).takeIf { entries.isNotEmpty() }
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -109,7 +108,7 @@ internal class AutofillViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            getPaymentMethodsUseCase.refresh()
+            getPaymentMethodsUseCase.load()
         }
     }
 
@@ -119,19 +118,8 @@ internal class AutofillViewModel @Inject constructor(
             searchResults.update {
                 if (query.isNotBlank()) {
                     CombinedPaymentMethods(
-                        favoriteCreditCards = emptyList(),
-                        favoriteGiftCards = emptyList(),
-                        favoriteIBANs = emptyList(),
-                        favoriteUPIs = emptyList(),
-                        favoriteUsernamePasswords = emptyList(),
                         creditCards = searchUseCase.searchCreditCards(query, backupPaymentMethods.creditCards),
-                        giftCards = searchUseCase.searchGiftCards(query, backupPaymentMethods.giftCards),
-                        ibans = searchUseCase.searchIBANs(query, backupPaymentMethods.ibans),
-                        upis = searchUseCase.searchUPIs(query, backupPaymentMethods.upis),
-                        usernamePasswords = searchUseCase.searchUsernamePasswords(
-                            query,
-                            backupPaymentMethods.usernamePasswords,
-                        ),
+                        paymentMethods = searchUseCase.searchPaymentMethods(query, backupPaymentMethods.paymentMethods),
                     )
                 } else {
                     null

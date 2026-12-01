@@ -85,9 +85,8 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.hilt)
     implementation(libs.material)
+    implementation(libs.moshi)
     implementation(libs.protobuf.lite)
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.moshi)
 
     ksp(libs.hiltCompiler)
     ksp(libs.moshi.code.gen)

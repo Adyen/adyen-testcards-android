@@ -12,7 +12,6 @@ internal data class ParsedStructure(
     var creditCardSecurityCodeId: AutofillId? = null,
     var giftCardNumberId: AutofillId? = null,
     var giftCardPinId: AutofillId? = null,
-    var ibanId: AutofillId? = null,
     var upiVpaId: AutofillId? = null,
     var usernameId: AutofillId? = null,
     var usernameCandidate: AutofillId? = null,

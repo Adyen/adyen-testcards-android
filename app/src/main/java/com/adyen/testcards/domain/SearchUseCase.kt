@@ -27,47 +27,14 @@ internal class SearchUseCase @Inject constructor() {
         return@withContext itemHits
     }
 
-    suspend fun searchGiftCards(
+    suspend fun searchPaymentMethods(
         query: String,
-        giftCards: List<GiftCard>,
-    ): List<GiftCard> = withContext(Dispatchers.Default) {
-        if ("gift cards".contains(query, ignoreCase = true)) {
-            return@withContext giftCards
+        paymentMethods: List<PaymentMethod>,
+    ): List<PaymentMethod> = withContext(Dispatchers.Default) {
+        paymentMethods.mapNotNull { method ->
+            if (method.name.contains(query, ignoreCase = true)) return@mapNotNull method
+            val entries = method.entries.filter { it.toSearchString().contains(query, ignoreCase = true) }
+            method.copy(entries = entries).takeIf { entries.isNotEmpty() }
         }
-
-        return@withContext giftCards.filter { it.toSearchString().contains(query, ignoreCase = true) }
-    }
-
-    suspend fun searchIBANs(
-        query: String,
-        ibans: List<IBAN>,
-    ): List<IBAN> = withContext(Dispatchers.Default) {
-        if ("IBAN".contains(query, ignoreCase = true)) {
-            return@withContext ibans
-        }
-
-        return@withContext ibans.filter { it.toSearchString().contains(query, ignoreCase = true) }
-    }
-
-    suspend fun searchUPIs(
-        query: String,
-        upis: List<UPI>,
-    ): List<UPI> = withContext(Dispatchers.Default) {
-        if ("UPI".contains(query, ignoreCase = true)) {
-            return@withContext upis
-        }
-
-        return@withContext upis.filter { it.toSearchString().contains(query, ignoreCase = true) }
-    }
-
-    suspend fun searchUsernamePasswords(
-        query: String,
-        usernamePasswords: List<UsernamePassword>,
-    ): List<UsernamePassword> = withContext(Dispatchers.Default) {
-        if ("username password".contains(query, ignoreCase = true)) {
-            return@withContext usernamePasswords
-        }
-
-        return@withContext usernamePasswords.filter { it.toSearchString().contains(query, ignoreCase = true) }
     }
 }
