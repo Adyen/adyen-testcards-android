@@ -66,12 +66,6 @@ internal class MainViewModel @Inject constructor(
 
     private var searchJob: Job? = null
 
-    init {
-        viewModelScope.launch {
-            getPaymentMethodsUseCase.load()
-        }
-    }
-
     fun onQueryChange(query: String) {
         viewModelState.update { it.copy(query = query) }
         // Otherwise a slower search for an older query could finish last and overwrite the results.
