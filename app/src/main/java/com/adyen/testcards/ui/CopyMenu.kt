@@ -39,8 +39,8 @@ fun CopyMenu(
         HorizontalDivider()
 
         val clipboardManager: Clipboard = LocalClipboard.current
+        val coroutineScope = rememberCoroutineScope()
         items().forEach { (title, value) ->
-            val coroutineScope = rememberCoroutineScope()
             DropdownMenuItem(
                 text = { Text(title) },
                 onClick = {
