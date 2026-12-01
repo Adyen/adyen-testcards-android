@@ -56,4 +56,20 @@ class SearchUseCaseTest {
     fun `drops payment methods without matches`() = runBlocking {
         assertEquals(emptyList<PaymentMethod>(), searchUseCase.searchPaymentMethods("nothing", listOf(payByBank, bacs)))
     }
+
+    private val visa = CreditCardGroup(
+        group = "Visa",
+        icon = 0,
+        items = listOf(
+            CreditCard("4111 1111 4555 1142", "03/30", "737", "NL", is3DS = false),
+            CreditCard("4988 4388 4388 4305", "03/30", "737", "ES", is3DS = false),
+        ),
+    )
+
+    @Test
+    fun `filters cards by issuing country case-insensitively`() = runBlocking {
+        val result = searchUseCase.searchCreditCards("nl", listOf(visa))
+
+        assertEquals(listOf("4111 1111 4555 1142"), result.single().items.map { it.number })
+    }
 }

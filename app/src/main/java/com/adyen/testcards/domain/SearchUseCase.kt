@@ -19,7 +19,7 @@ internal class SearchUseCase @Inject constructor() {
 
         val itemHits = mutableListOf<CreditCardGroup>()
         creditCardGroups.forEach { group ->
-            val filteredItems = group.items.filter { it.toSearchString().contains(query) }
+            val filteredItems = group.items.filter { it.toSearchString().contains(query, ignoreCase = true) }
             if (filteredItems.isNotEmpty()) {
                 itemHits.add(group.copy(items = filteredItems))
             }
