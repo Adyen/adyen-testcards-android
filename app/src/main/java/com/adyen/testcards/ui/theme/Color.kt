@@ -28,6 +28,7 @@ private object AdyenColors {
 
     // Neutrals, from white to navy.
     val White = Color(0xFFFFFFFF)
+    val Black = Color(0xFF000000)
     val Neutral05 = Color(0xFFF3F6F9)
     val Neutral10 = Color(0xFFEEF1F5)
     val Neutral15 = Color(0xFFE3E6EB)
@@ -78,7 +79,8 @@ internal val lightScheme = lightColorScheme(
     inverseOnSurface = AdyenColors.White,
     outline = AdyenColors.Neutral40,
     outlineVariant = AdyenColors.Neutral20,
-    scrim = AdyenColors.Navy,
+    // Black like Material's default: a colored scrim tints the app behind sheets and dialogs.
+    scrim = AdyenColors.Black,
     surfaceBright = AdyenColors.White,
     surfaceDim = AdyenColors.Neutral20,
     surfaceContainerLowest = AdyenColors.White,
@@ -117,7 +119,7 @@ internal val darkScheme = darkColorScheme(
     inverseOnSurface = AdyenColors.Navy,
     outline = AdyenColors.Neutral50,
     outlineVariant = AdyenColors.Neutral60,
-    scrim = AdyenColors.NavyLowest,
+    scrim = AdyenColors.Black,
     surfaceBright = AdyenColors.Neutral70,
     surfaceDim = AdyenColors.Navy,
     surfaceContainerLowest = AdyenColors.NavyLowest,
