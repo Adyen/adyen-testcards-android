@@ -35,6 +35,9 @@ fun LazyListScope.favoritesSection(
                 else -> error("Unknown favorite: $item")
             }
         },
+        contentType = { item ->
+            if (item is CreditCard) CREDIT_CARD_CONTENT_TYPE else PAYMENT_METHOD_ENTRY_CONTENT_TYPE
+        },
     ) { item, shapes, modifier ->
         when (item) {
             is CreditCard -> CreditCard(

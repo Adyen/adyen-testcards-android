@@ -17,6 +17,11 @@ import com.adyen.testcards.domain.CreditCard
 import com.adyen.testcards.domain.CreditCardGroup
 import com.adyen.testcards.ui.theme.AdyenTheme
 
+/**
+ * Lazy list content type of [CreditCard] rows, shared with favorites so their compositions can be reused.
+ */
+internal const val CREDIT_CARD_CONTENT_TYPE = "CreditCard"
+
 internal fun LazyListScope.creditCardSection(
     groups: List<CreditCardGroup>,
     onFavoriteClick: (CreditCard, Boolean) -> Unit,
@@ -31,7 +36,11 @@ internal fun LazyListScope.creditCardSection(
             PaymentMethodIcon(group.icon, width = 28.dp)
         }
 
-        segmentedItems(group.items, key = { it.number }) { card, shapes, modifier ->
+        segmentedItems(
+            group.items,
+            key = { it.number },
+            contentType = { CREDIT_CARD_CONTENT_TYPE },
+        ) { card, shapes, modifier ->
             CreditCard(
                 card = card,
                 shapes = shapes,

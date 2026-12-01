@@ -159,7 +159,7 @@ private fun MainContent(
         ),
         modifier = Modifier.consumeWindowInsets(innerPadding),
     ) {
-        item {
+        item(contentType = "AppVersion") {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
