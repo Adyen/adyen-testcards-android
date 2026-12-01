@@ -18,27 +18,23 @@ import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.adyen.testcards.ui.theme.AdyenTheme
 
+/**
+ * Toggles an item as favorite. The haptic feedback is performed by [PaymentMethodList], so it is read once for the
+ * whole list instead of in every row.
+ */
 @Composable
 internal fun FavoriteButton(
     isFavorite: Boolean,
     onClick: (Boolean) -> Unit,
 ) {
-    val hapticFeedback = LocalHapticFeedback.current
     IconToggleButton(
         checked = isFavorite,
-        onCheckedChange = { checked ->
-            hapticFeedback.performHapticFeedback(
-                if (checked) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff,
-            )
-            onClick(checked)
-        },
+        onCheckedChange = onClick,
         // The toggle state (on/off) is announced on top of this label.
         modifier = Modifier.semantics { contentDescription = "Favorite" },
     ) {

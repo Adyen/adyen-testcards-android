@@ -8,6 +8,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import com.adyen.testcards.domain.CombinedPaymentMethods
 
 /**
@@ -30,22 +32,31 @@ internal fun PaymentMethodList(
     val listState = rememberLazyListState()
     LaunchedEffect(query) { listState.scrollToItem(0) }
 
+    // Read once for the whole list instead of in the favorite button of every row.
+    val hapticFeedback = LocalHapticFeedback.current
+    val onFavoriteToggle: (Any, Boolean) -> Unit = { item, isFavorite ->
+        hapticFeedback.performHapticFeedback(
+            if (isFavorite) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff,
+        )
+        onFavoriteClick(item, isFavorite)
+    }
+
     LazyColumn(state = listState, contentPadding = contentPadding, modifier = modifier.fillMaxSize()) {
         if (paymentMethods.hasFavorites()) {
             favoritesSection(
                 paymentMethods.favoriteCreditCards,
                 paymentMethods.favoriteEntries,
-                onFavoriteClick,
+                onFavoriteToggle,
                 onItemClick
             )
         }
 
         if (paymentMethods.creditCards.isNotEmpty()) {
-            creditCardSection(paymentMethods.creditCards, onFavoriteClick, onItemClick)
+            creditCardSection(paymentMethods.creditCards, onFavoriteToggle, onItemClick)
         }
 
         paymentMethods.paymentMethods.forEach { paymentMethod ->
-            paymentMethodSection(paymentMethod, onFavoriteClick, onItemClick)
+            paymentMethodSection(paymentMethod, onFavoriteToggle, onItemClick)
         }
 
         footer()
