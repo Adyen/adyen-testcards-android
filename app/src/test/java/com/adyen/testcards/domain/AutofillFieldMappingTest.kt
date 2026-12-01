@@ -36,6 +36,19 @@ class AutofillFieldMappingTest {
     }
 
     @Test
+    fun `fills a number for gift card security codes that accept any value`() {
+        val values = AutofillFieldMapping.values(entryWithValue("6036280000000000000"), AutofillTarget.entries.toSet())
+
+        assertEquals(
+            mapOf(
+                AutofillTarget.GIFT_CARD_NUMBER to "6036280000000000000",
+                AutofillTarget.GIFT_CARD_PIN to "100",
+            ),
+            values,
+        )
+    }
+
+    @Test
     fun `fills UPI virtual payment address`() {
         val values = AutofillFieldMapping.values(entryWithValue("testvpa@icici"), AutofillTarget.entries.toSet())
 

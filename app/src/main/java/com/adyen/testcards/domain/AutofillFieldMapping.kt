@@ -31,13 +31,28 @@ internal object AutofillFieldMapping {
     )
 
     /**
+     * The docs list "ANY" for gift card security codes that accept any value. Filling that text literally fails
+     * validation on numeric PIN fields, so a number is filled instead.
+     */
+    private const val ANY_VALUE = "ANY"
+    private const val ANY_GIFT_CARD_PIN = "100"
+
+    /**
      * Returns the values of [entry] that can fill one of [targets].
      */
     fun values(entry: PaymentMethodEntry, targets: Set<AutofillTarget>): Map<AutofillTarget, String> =
         entry.fields
             .mapNotNull { field ->
-                mapping[entry.methodId to field.key]?.takeIf { it in targets }?.let { it to field.value }
+                val target = mapping[entry.methodId to field.key]?.takeIf { it in targets } ?: return@mapNotNull null
+                target to autofillValue(target, field.value)
             }
             .distinctBy { it.first }
             .toMap()
+
+    private fun autofillValue(target: AutofillTarget, value: String): String =
+        if (target == AutofillTarget.GIFT_CARD_PIN && value.equals(ANY_VALUE, ignoreCase = true)) {
+            ANY_GIFT_CARD_PIN
+        } else {
+            value
+        }
 }

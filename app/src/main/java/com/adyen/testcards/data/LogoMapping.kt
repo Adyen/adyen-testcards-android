@@ -7,7 +7,6 @@ internal object LogoMapping {
 
     fun getResourceId(type: String): Int? = when (type) {
         "amex" -> R.drawable.ic_pm_amex
-        "bank" -> R.drawable.ic_pm_bank
         "cartebancaire" -> R.drawable.ic_pm_carte_bancaire
         "cup" -> R.drawable.ic_pm_unionpay
         "dankort" -> R.drawable.ic_pm_dankort
@@ -21,12 +20,18 @@ internal object LogoMapping {
         else -> null
     }
 
-    @DrawableRes
-    fun getPaymentMethodIcon(paymentMethodId: String): Int = when (paymentMethodId) {
-        "gift-cards" -> R.drawable.ic_pm_gift_card
-        "upi" -> R.drawable.ic_pm_upi
-        "ach", "bacs", "blik", "boleto", "eps", "ideal", "paybybank", "sepa-direct-debit" -> R.drawable.ic_pm_bank
-        "alipay", "alipay-hong-kong", "doku-wallet" -> R.drawable.ic_pm_wallet
-        else -> R.drawable.ic_pm_card
+    /**
+     * Icons per payment method ID (the docs section anchor). Payment methods that are not listed use the card icon.
+     */
+    val paymentMethodIcons: Map<String, Int> = buildMap {
+        put("gift-cards", R.drawable.ic_pm_gift_card)
+        put("upi", R.drawable.ic_pm_upi)
+        listOf("ach", "bacs", "blik", "boleto", "eps", "ideal", "paybybank", "sepa-direct-debit")
+            .forEach { put(it, R.drawable.ic_pm_bank) }
+        listOf("alipay", "alipay-hong-kong", "doku-wallet").forEach { put(it, R.drawable.ic_pm_wallet) }
     }
+
+    @DrawableRes
+    fun getPaymentMethodIcon(paymentMethodId: String): Int =
+        paymentMethodIcons[paymentMethodId] ?: R.drawable.ic_pm_card
 }
