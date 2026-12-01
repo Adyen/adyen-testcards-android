@@ -72,4 +72,10 @@ class SearchUseCaseTest {
 
         assertEquals(listOf("4111 1111 4555 1142"), result.single().items.map { it.number })
     }
+
+    @Test
+    fun `ignores spaces around the query`() = runBlocking {
+        assertEquals(listOf(visa), searchUseCase.searchCreditCards(" visa ", listOf(visa)))
+        assertEquals(listOf(bacs), searchUseCase.searchPaymentMethods("bacs ", listOf(payByBank, bacs)))
+    }
 }
