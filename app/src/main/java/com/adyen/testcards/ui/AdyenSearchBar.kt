@@ -1,14 +1,27 @@
 package com.adyen.testcards.ui
 
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
@@ -16,23 +29,28 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
 import com.adyen.testcards.R
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AdyenSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    windowInsets: WindowInsets = SearchBarDefaults.windowInsets,
 ) {
     val focusManager = LocalFocusManager.current
+    val searchBarState = rememberSearchBarState()
+    val textFieldState = rememberTextFieldState(query)
+    val currentOnQueryChange by rememberUpdatedState(onQueryChange)
+
+    LaunchedEffect(textFieldState) {
+        snapshotFlow { textFieldState.text.toString() }.collect { currentOnQueryChange(it) }
+    }
+
     SearchBar(
+        state = searchBarState,
         inputField = {
             SearchBarDefaults.InputField(
-                query = query,
-                onQueryChange = onQueryChange,
+                textFieldState = textFieldState,
+                searchBarState = searchBarState,
                 onSearch = { focusManager.clearFocus() },
-                expanded = false,
-                onExpandedChange = { },
                 placeholder = { Text("Search...") },
                 leadingIcon = {
                     Icon(
@@ -42,12 +60,20 @@ fun AdyenSearchBar(
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 },
+                trailingIcon = {
+                    AnimatedVisibility(
+                        visible = textFieldState.text.isNotEmpty(),
+                        enter = fadeIn() + scaleIn(),
+                        exit = fadeOut() + scaleOut(),
+                    ) {
+                        IconButton(onClick = { textFieldState.clearText() }) {
+                            Icon(Icons.Default.Close, contentDescription = "Clear search")
+                        }
+                    }
+                },
             )
         },
-        content = {},
-        expanded = false,
-        onExpandedChange = {},
-        windowInsets = windowInsets,
+        colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceBright),
         modifier = modifier,
     )
 }

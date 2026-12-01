@@ -3,18 +3,22 @@ package com.adyen.testcards.main
 import android.content.Intent
 import android.provider.Settings.ACTION_REQUEST_SET_AUTOFILL_SERVICE
 import android.view.autofill.AutofillManager
-import androidx.compose.foundation.Image
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
@@ -31,19 +35,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.adyen.testcards.R
 import com.adyen.testcards.ui.AdyenSearchBar
-import com.adyen.testcards.ui.creditCardSection
-import com.adyen.testcards.ui.favoritesSection
-import com.adyen.testcards.ui.paymentMethodSection
+import com.adyen.testcards.ui.AppVersion
+import com.adyen.testcards.ui.EmptyState
+import com.adyen.testcards.ui.ErrorState
+import com.adyen.testcards.ui.PaymentMethodList
+import com.adyen.testcards.ui.fadeThrough
 
 @Composable
 internal fun MainScreen(
@@ -71,7 +74,10 @@ private fun MainScreen(
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(16.dp),
+                    // The list scrolls behind the search bar, so the bar needs its own background.
+                    .background(MaterialTheme.colorScheme.surfaceContainer)
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
             ) {
                 AdyenSearchBar(
                     query = uiState.query,
@@ -80,17 +86,21 @@ private fun MainScreen(
                 )
             }
         },
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        // Includes the keyboard, so the end of the list stays reachable while searching.
+        contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            when (uiState) {
-                is MainUIState.Content -> MainContent(uiState, onFavoriteClick)
-                is MainUIState.Empty -> if (!uiState.isLoading) MainEmpty()
-                is MainUIState.Error -> MainError()
+        // Keyed on the kind of state, so the list only fades when switching to or from the empty or error state.
+        AnimatedContent(
+            targetState = uiState,
+            contentKey = { it::class to it.isLoading },
+            transitionSpec = { fadeThrough() },
+            label = "main",
+        ) { state ->
+            when (state) {
+                is MainUIState.Content -> MainContent(state, onFavoriteClick, innerPadding)
+                is MainUIState.Empty -> if (!state.isLoading) MainEmpty(state.query, innerPadding)
+                is MainUIState.Error -> MainError(innerPadding)
             }
         }
     }
@@ -133,112 +143,55 @@ private fun MainScreen(
 private fun MainContent(
     uiState: MainUIState.Content,
     onFavoriteClick: (Any, Boolean) -> Unit,
+    innerPadding: PaddingValues,
 ) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
-        val paymentMethods = uiState.paymentMethods
-
-        if (paymentMethods.hasFavorites()) {
-            favoritesSection(
-                paymentMethods.favoriteCreditCards,
-                paymentMethods.favoriteEntries,
-                onFavoriteClick,
-            )
-        }
-
-        if (paymentMethods.creditCards.isNotEmpty()) {
-            creditCardSection(paymentMethods.creditCards, onFavoriteClick)
-        }
-
-        paymentMethods.paymentMethods.forEach { paymentMethod ->
-            paymentMethodSection(paymentMethod, onFavoriteClick)
-        }
-
+    // The insets go into the content padding, so the list scrolls behind the system bars instead of being clipped.
+    val layoutDirection = LocalLayoutDirection.current
+    PaymentMethodList(
+        paymentMethods = uiState.paymentMethods,
+        query = uiState.query,
+        onFavoriteClick = onFavoriteClick,
+        contentPadding = PaddingValues(
+            start = innerPadding.calculateStartPadding(layoutDirection) + 16.dp,
+            top = innerPadding.calculateTopPadding(),
+            end = innerPadding.calculateEndPadding(layoutDirection) + 16.dp,
+            bottom = innerPadding.calculateBottomPadding() + 16.dp,
+        ),
+        modifier = Modifier.consumeWindowInsets(innerPadding),
+    ) {
         item {
-            val context = LocalContext.current
-            context.packageManager.getPackageInfo(context.packageName, 0).versionName?.let { version ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("Version: $version", style = MaterialTheme.typography.labelMedium)
-                }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                AppVersion()
             }
         }
     }
 }
 
 @Composable
-private fun MainEmpty() {
-    Box {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Image(
-                imageVector = ImageVector.vectorResource(R.drawable.card_phone_payment),
-                contentDescription = null,
-                modifier = Modifier.fillMaxWidth(.8f),
-            )
-            Spacer(Modifier.padding(32.dp))
-            Text("No content!", style = MaterialTheme.typography.titleLarge)
-            Text(
-                text = "Try improving your search query.",
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(16.dp, 8.dp),
-            )
-        }
-
-        val context = LocalContext.current
-        context.packageManager.getPackageInfo(context.packageName, 0).versionName?.let { version ->
-            Text(
-                "Version: $version",
-                style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier
-                    .padding(16.dp)
-                    .align(Alignment.BottomCenter),
-            )
-        }
+private fun MainEmpty(query: String, innerPadding: PaddingValues) {
+    Box(Modifier.padding(innerPadding)) {
+        EmptyState(query)
+        AppVersion(
+            Modifier
+                .padding(16.dp)
+                .align(Alignment.BottomCenter),
+        )
     }
 }
 
 @Composable
-private fun MainError() {
-    Box {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Image(
-                imageVector = ImageVector.vectorResource(R.drawable.man_shrugging),
-                contentDescription = null,
-                modifier = Modifier.fillMaxWidth(.8f),
-            )
-            Spacer(Modifier.padding(32.dp))
-            Text("Error!", style = MaterialTheme.typography.titleLarge)
-            Text(
-                text = "Whoops, something went wrong...",
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(16.dp, 8.dp),
-            )
-        }
-
-        val context = LocalContext.current
-        context.packageManager.getPackageInfo(context.packageName, 0).versionName?.let { version ->
-            Text(
-                "Version: $version",
-                style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier
-                    .padding(16.dp)
-                    .align(Alignment.BottomCenter),
-            )
-        }
+private fun MainError(innerPadding: PaddingValues) {
+    Box(Modifier.padding(innerPadding)) {
+        ErrorState()
+        AppVersion(
+            Modifier
+                .padding(16.dp)
+                .align(Alignment.BottomCenter),
+        )
     }
 }
