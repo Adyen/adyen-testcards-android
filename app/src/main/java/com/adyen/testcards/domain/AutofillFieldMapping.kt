@@ -14,21 +14,26 @@ internal enum class AutofillTarget {
  */
 internal object AutofillFieldMapping {
 
-    val mapping: Map<Pair<String, String>, AutofillTarget> = mapOf(
-        ("gift-cards" to "number") to AutofillTarget.GIFT_CARD_NUMBER,
-        ("gift-cards" to "card-number") to AutofillTarget.GIFT_CARD_NUMBER,
-        ("gift-cards" to "security-code") to AutofillTarget.GIFT_CARD_PIN,
-        ("gift-cards" to "pin") to AutofillTarget.GIFT_CARD_PIN,
-        ("upi" to "virtual-payment-address") to AutofillTarget.UPI_VPA,
-        ("alipay" to "username") to AutofillTarget.USERNAME,
-        ("alipay" to "pin") to AutofillTarget.PASSWORD,
-        ("alipay-hong-kong" to "username") to AutofillTarget.USERNAME,
-        ("alipay-hong-kong" to "pin") to AutofillTarget.PASSWORD,
-        ("doku-wallet" to "doku-id") to AutofillTarget.USERNAME,
-        ("doku-wallet" to "password") to AutofillTarget.PASSWORD,
-        ("paybybank" to "username") to AutofillTarget.USERNAME,
-        ("paybybank" to "password") to AutofillTarget.PASSWORD,
+    private val fieldsPerPaymentMethod: Map<String, Map<String, AutofillTarget>> = mapOf(
+        "gift-cards" to mapOf(
+            "number" to AutofillTarget.GIFT_CARD_NUMBER,
+            "card-number" to AutofillTarget.GIFT_CARD_NUMBER,
+            "security-code" to AutofillTarget.GIFT_CARD_PIN,
+            "pin" to AutofillTarget.GIFT_CARD_PIN,
+        ),
+        "upi" to mapOf("virtual-payment-address" to AutofillTarget.UPI_VPA),
+        "alipay" to mapOf("username" to AutofillTarget.USERNAME, "pin" to AutofillTarget.PASSWORD),
+        "alipay-hong-kong" to mapOf("username" to AutofillTarget.USERNAME, "pin" to AutofillTarget.PASSWORD),
+        "doku-wallet" to mapOf("doku-id" to AutofillTarget.USERNAME, "password" to AutofillTarget.PASSWORD),
+        "paybybank" to mapOf("username" to AutofillTarget.USERNAME, "password" to AutofillTarget.PASSWORD),
     )
+
+    /**
+     * Autofill target per payment method ID and field key.
+     */
+    val mapping: Map<Pair<String, String>, AutofillTarget> = fieldsPerPaymentMethod
+        .flatMap { (methodId, fields) -> fields.map { (key, target) -> (methodId to key) to target } }
+        .toMap()
 
     /**
      * The docs list "ANY" for gift card security codes that accept any value. Filling that text literally fails

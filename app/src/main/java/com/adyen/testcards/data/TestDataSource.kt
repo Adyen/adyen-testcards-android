@@ -10,7 +10,7 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-internal interface TestDataSource {
+internal fun interface TestDataSource {
 
     suspend fun getTestData(): TestDataData
 }

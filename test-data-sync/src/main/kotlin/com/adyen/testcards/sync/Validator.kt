@@ -13,34 +13,32 @@ internal object Validator {
     fun validate(current: TestData, previous: TestData?, allowRemovals: Boolean): List<String> = buildList {
         if (current.cardGroups.isEmpty()) add("No card groups found.")
         if (current.paymentMethods.isEmpty()) add("No payment methods found.")
+        current.cardGroups.forEach { addAll(validateCardGroup(it)) }
+        current.paymentMethods.forEach { addAll(validatePaymentMethod(it)) }
+        if (previous != null && !allowRemovals) addAll(findRemovals(current, previous))
+    }
 
-        current.cardGroups.forEach { group ->
-            if (group.items.isEmpty()) add("Card group '${group.group}' has no cards.")
-            group.items.forEach { card ->
-                if (!CARD_NUMBER_REGEX.matches(card.number.replace(" ", ""))) {
-                    add("Card group '${group.group}' has an invalid card number: '${card.number}'.")
-                }
-            }
-        }
+    private fun validateCardGroup(group: CardGroup): List<String> = buildList {
+        if (group.items.isEmpty()) add("Card group '${group.group}' has no cards.")
+        group.items
+            .filterNot { CARD_NUMBER_REGEX.matches(it.number.replace(" ", "")) }
+            .forEach { add("Card group '${group.group}' has an invalid card number: '${it.number}'.") }
+    }
 
-        current.paymentMethods.forEach { method ->
-            if (method.entries.isEmpty()) add("Payment method '${method.id}' has no entries.")
-            method.entries.forEach { entry ->
-                if (entry.fields.isEmpty()) add("Payment method '${method.id}' has an entry without fields.")
-            }
-            method.entries.groupBy { it.id }.filterValues { it.size > 1 }.keys.forEach {
-                add("Payment method '${method.id}' has a duplicate entry ID: '$it'.")
-            }
+    private fun validatePaymentMethod(method: PaymentMethod): List<String> = buildList {
+        if (method.entries.isEmpty()) add("Payment method '${method.id}' has no entries.")
+        val hasEntryWithoutFields = method.entries.any { it.fields.isEmpty() }
+        if (hasEntryWithoutFields) add("Payment method '${method.id}' has an entry without fields.")
+        method.entries.groupBy { it.id }.filterValues { it.size > 1 }.keys.forEach {
+            add("Payment method '${method.id}' has a duplicate entry ID: '$it'.")
         }
+    }
 
-        if (previous != null && !allowRemovals) {
-            val removedGroups = previous.cardGroups.map { it.group } - current.cardGroups.map { it.group }.toSet()
-            val removedMethods = previous.paymentMethods.map { it.id } - current.paymentMethods.map { it.id }.toSet()
-            removedGroups.forEach { add("Card group '$it' disappeared. Pass -PallowRemovals if this is expected.") }
-            removedMethods.forEach {
-                add("Payment method '$it' disappeared. Pass -PallowRemovals if this is expected.")
-            }
-        }
+    private fun findRemovals(current: TestData, previous: TestData): List<String> {
+        val removedGroups = previous.cardGroups.map { it.group } - current.cardGroups.map { it.group }.toSet()
+        val removedMethods = previous.paymentMethods.map { it.id } - current.paymentMethods.map { it.id }.toSet()
+        return removedGroups.map { "Card group '$it' disappeared. Pass -PallowRemovals if this is expected." } +
+            removedMethods.map { "Payment method '$it' disappeared. Pass -PallowRemovals if this is expected." }
     }
 
     fun summarize(current: TestData, previous: TestData?): String = buildString {
