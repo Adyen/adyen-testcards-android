@@ -8,7 +8,7 @@ import android.view.View
 import android.view.autofill.AutofillId
 import androidx.autofill.HintConstants
 
-internal class StructureParser {
+internal object StructureParser {
 
     fun parse(structure: AssistStructure): ParsedStructure? {
         val result = ParsedStructureBuilder()
@@ -163,66 +163,64 @@ internal class StructureParser {
         }
     }
 
-    companion object {
-        private const val TAG = "StructureParser"
+    private const val TAG = "StructureParser"
 
-        private const val AUTOFILL_HINT_EMAIL = "email"
-        private const val AUTOFILL_HINT_LOGIN = "login"
+    private const val AUTOFILL_HINT_EMAIL = "email"
+    private const val AUTOFILL_HINT_LOGIN = "login"
 
-        private val WHITESPACE = Regex("\\s+")
+    private val WHITESPACE = Regex("\\s+")
 
-        // Lowercase, as the hint words are lowercased before they are compared.
-        private val CREDIT_CARD_NUMBER_HINTS = setOf(View.AUTOFILL_HINT_CREDIT_CARD_NUMBER.lowercase(), "cc-number")
-        private val CREDIT_CARD_EXPIRY_DATE_HINTS =
-            setOf(View.AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_DATE.lowercase(), "cc-exp")
-        private val CREDIT_CARD_SECURITY_CODE_HINTS =
-            setOf(View.AUTOFILL_HINT_CREDIT_CARD_SECURITY_CODE.lowercase(), "cc-csc")
+    // Lowercase, as the hint words are lowercased before they are compared.
+    private val CREDIT_CARD_NUMBER_HINTS = setOf(View.AUTOFILL_HINT_CREDIT_CARD_NUMBER.lowercase(), "cc-number")
+    private val CREDIT_CARD_EXPIRY_DATE_HINTS =
+        setOf(View.AUTOFILL_HINT_CREDIT_CARD_EXPIRATION_DATE.lowercase(), "cc-exp")
+    private val CREDIT_CARD_SECURITY_CODE_HINTS =
+        setOf(View.AUTOFILL_HINT_CREDIT_CARD_SECURITY_CODE.lowercase(), "cc-csc")
 
-        private const val ATTR_EMAIL = "email"
-        private const val ATTR_PASSWORD = "password"
-        private const val ATTR_TEL = "tel"
-        private const val ATTR_TEXT = "text"
+    private const val ATTR_EMAIL = "email"
+    private const val ATTR_PASSWORD = "password"
+    private const val ATTR_TEL = "tel"
+    private const val ATTR_TEXT = "text"
 
-        private const val EDIT_TEXT_CLASSNAME = "android.widget.EditText"
-        private const val APP_COMPAT_EDIT_TEXT_CLASSNAME = "androidx.appcompat.widget.AppCompatEditText"
+    private const val EDIT_TEXT_CLASSNAME = "android.widget.EditText"
+    private const val APP_COMPAT_EDIT_TEXT_CLASSNAME = "androidx.appcompat.widget.AppCompatEditText"
 
-        private val blockedAppIds = listOf(
-            "PopupWindow:",
-            "com.android.settings",
-            "com.google.android.settings",
-        )
+    private val blockedAppIds = listOf(
+        "PopupWindow:",
+        "com.android.settings",
+        "com.google.android.settings",
+    )
 
-        /**
-         * Returns the field that an autofill [hint] stands for, or `null` when it isn't supported.
-         */
-        internal fun fieldForHint(hint: String): HintField? {
-            // Card hints are compared per word, so "cc-exp-month" doesn't count as "cc-exp". Web hints can have several
-            // words, for example "billing cc-exp".
-            val words = hint.lowercase().split(WHITESPACE)
-            fun matches(hints: Set<String>) = words.any { it in hints }
-            return when {
-                hint.contains(View.AUTOFILL_HINT_USERNAME, true) ||
-                    hint.contains(View.AUTOFILL_HINT_EMAIL_ADDRESS, true) ||
-                    hint.contains(View.AUTOFILL_HINT_PHONE, true) ||
-                    hint.contains(AUTOFILL_HINT_EMAIL, true) ||
-                    hint.contains(AUTOFILL_HINT_LOGIN, true) -> HintField.USERNAME
+    /**
+     * Returns the field that an autofill [hint] stands for, or `null` when it isn't supported.
+     */
+    internal fun fieldForHint(hint: String): HintField? {
+        // Card hints are compared per word, so "cc-exp-month" doesn't count as "cc-exp". Web hints can have several
+        // words, for example "billing cc-exp".
+        val words = hint.lowercase().split(WHITESPACE)
+        fun matches(hints: Set<String>) = words.any { it in hints }
+        return when {
+            hint.contains(View.AUTOFILL_HINT_USERNAME, true) ||
+                hint.contains(View.AUTOFILL_HINT_EMAIL_ADDRESS, true) ||
+                hint.contains(View.AUTOFILL_HINT_PHONE, true) ||
+                hint.contains(AUTOFILL_HINT_EMAIL, true) ||
+                hint.contains(AUTOFILL_HINT_LOGIN, true) -> HintField.USERNAME
 
-                hint.contains(View.AUTOFILL_HINT_PASSWORD, true) -> HintField.PASSWORD
+            hint.contains(View.AUTOFILL_HINT_PASSWORD, true) -> HintField.PASSWORD
 
-                matches(CREDIT_CARD_NUMBER_HINTS) -> HintField.CREDIT_CARD_NUMBER
+            matches(CREDIT_CARD_NUMBER_HINTS) -> HintField.CREDIT_CARD_NUMBER
 
-                matches(CREDIT_CARD_EXPIRY_DATE_HINTS) -> HintField.CREDIT_CARD_EXPIRY_DATE
+            matches(CREDIT_CARD_EXPIRY_DATE_HINTS) -> HintField.CREDIT_CARD_EXPIRY_DATE
 
-                matches(CREDIT_CARD_SECURITY_CODE_HINTS) -> HintField.CREDIT_CARD_SECURITY_CODE
+            matches(CREDIT_CARD_SECURITY_CODE_HINTS) -> HintField.CREDIT_CARD_SECURITY_CODE
 
-                hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_NUMBER, true) -> HintField.GIFT_CARD_NUMBER
+            hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_NUMBER, true) -> HintField.GIFT_CARD_NUMBER
 
-                hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_PIN, true) -> HintField.GIFT_CARD_PIN
+            hint.contains(HintConstants.AUTOFILL_HINT_GIFT_CARD_PIN, true) -> HintField.GIFT_CARD_PIN
 
-                hint.contains(HintConstants.AUTOFILL_HINT_UPI_VPA, true) -> HintField.UPI_VPA
+            hint.contains(HintConstants.AUTOFILL_HINT_UPI_VPA, true) -> HintField.UPI_VPA
 
-                else -> null
-            }
+            else -> null
         }
     }
 }
