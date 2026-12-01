@@ -1,5 +1,8 @@
 package com.adyen.testcards.data
 
+import com.adyen.testcards.domain.CreditCard
+import com.adyen.testcards.domain.PaymentMethodEntry
+import com.adyen.testcards.domain.TestDataItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -13,15 +16,12 @@ internal class FakeFavoriteRepository(
 
     override fun getFavorites(): Flow<FavoriteData> = favorites
 
-    override suspend fun storeCreditCard(id: String) =
-        favorites.update { it.copy(creditCards = it.creditCards + id) }
+    override suspend fun setFavorite(item: TestDataItem, isFavorite: Boolean) = favorites.update {
+        when (item) {
+            is CreditCard -> it.copy(creditCards = it.creditCards.with(item.number, isFavorite))
+            is PaymentMethodEntry -> it.copy(paymentMethodEntries = it.paymentMethodEntries.with(item.id, isFavorite))
+        }
+    }
 
-    override suspend fun removeCreditCard(id: String) =
-        favorites.update { it.copy(creditCards = it.creditCards - id) }
-
-    override suspend fun storePaymentMethodEntry(id: String) =
-        favorites.update { it.copy(paymentMethodEntries = it.paymentMethodEntries + id) }
-
-    override suspend fun removePaymentMethodEntry(id: String) =
-        favorites.update { it.copy(paymentMethodEntries = it.paymentMethodEntries - id) }
+    private fun Set<String>.with(id: String, isFavorite: Boolean) = if (isFavorite) this + id else this - id
 }

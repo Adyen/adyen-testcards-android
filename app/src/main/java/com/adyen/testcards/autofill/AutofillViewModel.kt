@@ -5,10 +5,10 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adyen.testcards.data.FavoriteRepository
 import com.adyen.testcards.domain.AutofillFieldMapping
 import com.adyen.testcards.domain.CombinedPaymentMethods
 import com.adyen.testcards.domain.CreateDatasetUseCase
-import com.adyen.testcards.domain.FavoriteItemUseCase
 import com.adyen.testcards.domain.GetPaymentMethodsUseCase
 import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.PaymentMethodType
@@ -34,7 +34,7 @@ internal class AutofillViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val searchUseCase: SearchUseCase,
     private val getPaymentMethodsUseCase: GetPaymentMethodsUseCase,
-    private val favoriteItemUseCase: FavoriteItemUseCase,
+    private val favoriteRepository: FavoriteRepository,
     private val createDatasetUseCase: CreateDatasetUseCase,
 ) : ViewModel() {
 
@@ -136,13 +136,7 @@ internal class AutofillViewModel @Inject constructor(
     }
 
     fun onFavoriteClick(item: TestDataItem, isFavorite: Boolean) {
-        viewModelScope.launch {
-            if (isFavorite) {
-                favoriteItemUseCase.favorite(item)
-            } else {
-                favoriteItemUseCase.unfavorite(item)
-            }
-        }
+        viewModelScope.launch { favoriteRepository.setFavorite(item, isFavorite) }
     }
 
     fun onPaymentMethodClick(item: TestDataItem) {

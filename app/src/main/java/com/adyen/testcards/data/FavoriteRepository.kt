@@ -1,6 +1,9 @@
 package com.adyen.testcards.data
 
 import androidx.datastore.core.DataStore
+import com.adyen.testcards.domain.CreditCard
+import com.adyen.testcards.domain.PaymentMethodEntry
+import com.adyen.testcards.domain.TestDataItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -10,13 +13,7 @@ internal interface FavoriteRepository {
 
     fun getFavorites(): Flow<FavoriteData>
 
-    suspend fun storeCreditCard(id: String)
-
-    suspend fun removeCreditCard(id: String)
-
-    suspend fun storePaymentMethodEntry(id: String)
-
-    suspend fun removePaymentMethodEntry(id: String)
+    suspend fun setFavorite(item: TestDataItem, isFavorite: Boolean)
 }
 
 @Singleton
@@ -32,39 +29,23 @@ internal class DefaultFavoriteRepository @Inject constructor(
             )
         }
 
-    override suspend fun storeCreditCard(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            preferences.toBuilder()
-                .addCreditCards(id)
-                .build()
+    // Cards are stored by number and payment method entries by ID.
+    override suspend fun setFavorite(item: TestDataItem, isFavorite: Boolean) {
+        favoritesDataStore.updateData { stored ->
+            when (item) {
+                is CreditCard -> stored.toBuilder()
+                    .clearCreditCards()
+                    .addAllCreditCards(stored.creditCardsList.withFavorite(item.number, isFavorite))
+                    .build()
+
+                is PaymentMethodEntry -> stored.toBuilder()
+                    .clearPaymentMethodEntries()
+                    .addAllPaymentMethodEntries(stored.paymentMethodEntriesList.withFavorite(item.id, isFavorite))
+                    .build()
+            }
         }
     }
 
-    override suspend fun removeCreditCard(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            val filtered = preferences.creditCardsList.filterNot { it == id }
-            preferences.toBuilder()
-                .clearCreditCards()
-                .addAllCreditCards(filtered)
-                .build()
-        }
-    }
-
-    override suspend fun storePaymentMethodEntry(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            preferences.toBuilder()
-                .addPaymentMethodEntries(id)
-                .build()
-        }
-    }
-
-    override suspend fun removePaymentMethodEntry(id: String) {
-        favoritesDataStore.updateData { preferences ->
-            val filtered = preferences.paymentMethodEntriesList.filterNot { it == id }
-            preferences.toBuilder()
-                .clearPaymentMethodEntries()
-                .addAllPaymentMethodEntries(filtered)
-                .build()
-        }
-    }
+    private fun List<String>.withFavorite(id: String, isFavorite: Boolean): List<String> =
+        filterNot { it == id } + listOfNotNull(id.takeIf { isFavorite })
 }

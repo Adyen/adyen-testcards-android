@@ -3,8 +3,8 @@ package com.adyen.testcards.main
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adyen.testcards.data.FavoriteRepository
 import com.adyen.testcards.domain.CombinedPaymentMethods
-import com.adyen.testcards.domain.FavoriteItemUseCase
 import com.adyen.testcards.domain.GetPaymentMethodsUseCase
 import com.adyen.testcards.domain.SearchUseCase
 import com.adyen.testcards.domain.TestDataItem
@@ -25,7 +25,7 @@ import javax.inject.Inject
 internal class MainViewModel @Inject constructor(
     private val searchUseCase: SearchUseCase,
     private val getPaymentMethodsUseCase: GetPaymentMethodsUseCase,
-    private val favoriteItemUseCase: FavoriteItemUseCase,
+    private val favoriteRepository: FavoriteRepository,
 ) : ViewModel() {
 
     private val viewModelState = MutableStateFlow(
@@ -91,13 +91,7 @@ internal class MainViewModel @Inject constructor(
     }
 
     fun onFavoriteClick(item: TestDataItem, isFavorite: Boolean) {
-        viewModelScope.launch {
-            if (isFavorite) {
-                favoriteItemUseCase.favorite(item)
-            } else {
-                favoriteItemUseCase.unfavorite(item)
-            }
-        }
+        viewModelScope.launch { favoriteRepository.setFavorite(item, isFavorite) }
     }
 }
 
