@@ -29,7 +29,7 @@ internal fun PaymentMethodListItem(
     shapes: ListItemShapes,
     isFavorite: Boolean,
     onFavoriteClick: (Boolean) -> Unit,
-    copyItems: () -> Map<String, String>,
+    copyItems: @Composable () -> Map<String, String>,
     modifier: Modifier = Modifier,
     titleStyle: TextStyle = TextStyle.Default,
     overline: String? = null,

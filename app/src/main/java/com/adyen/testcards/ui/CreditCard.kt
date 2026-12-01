@@ -25,11 +25,12 @@ internal const val CREDIT_CARD_CONTENT_TYPE = "CreditCard"
 private val TabularNumbers = TextStyle(fontFeatureSettings = "tnum")
 
 internal fun LazyListScope.creditCardSection(
+    title: String,
     groups: List<CreditCardGroup>,
     onFavoriteClick: (CreditCard, Boolean) -> Unit,
     onItemClick: ((CreditCard) -> Unit)? = null,
 ) {
-    sectionHeader(key = "Credit cards", title = "Credit cards") {
+    sectionHeader(key = "Credit cards", title = title) {
         PaymentMethodIcon(R.drawable.ic_pm_card)
     }
 
@@ -72,9 +73,9 @@ internal fun CreditCard(
         onFavoriteClick = { onFavoriteClick(card, it) },
         copyItems = {
             buildMap {
-                set("Number", card.number)
-                set("Expiry date", card.expiryDate)
-                card.securityCode?.let { set("Security code", it) }
+                set(stringResource(R.string.copy_card_number), card.number)
+                set(stringResource(R.string.copy_card_expiry_date), card.expiryDate)
+                card.securityCode?.let { set(stringResource(R.string.copy_card_security_code), it) }
             }
         },
         icon = card.icon,
@@ -91,7 +92,7 @@ internal fun CreditCard(
                     .alignByBaseline()
                     .weight(1f, fill = false),
             )
-            if (card.is3DS) Tag("3DS", Modifier.alignByBaseline())
+            if (card.is3DS) Tag(stringResource(R.string.tag_3ds), Modifier.alignByBaseline())
         }
     }
 }

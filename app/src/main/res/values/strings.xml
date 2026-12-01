@@ -1,4 +1,35 @@
 <resources>
     <string name="app_name">Adyen Test Cards</string>
+
+    <!-- Payment method list -->
+    <string name="favorites">Favorites</string>
+    <string name="credit_cards">Credit cards</string>
     <string name="cvc_not_applicable">No CVC</string>
+    <string name="tag_3ds" translatable="false">3DS</string>
+    <string name="favorite">Favorite</string>
+
+    <!-- Copy menu -->
+    <string name="copy_menu_title">Copy…</string>
+    <string name="copy_card_number">Number</string>
+    <string name="copy_card_expiry_date">Expiry date</string>
+    <string name="copy_card_security_code">Security code</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Search…</string>
+    <string name="search_clear">Clear search</string>
+
+    <!-- Empty and error states -->
+    <string name="empty_search_title">No results</string>
+    <string name="empty_search_description">Nothing matches “%1$s”. Try a card number, brand, payment method or country.</string>
+    <string name="empty_title">No test data</string>
+    <string name="empty_description">There are no test cards or credentials to show.</string>
+    <string name="error_title">Error!</string>
+    <string name="error_description">Whoops, something went wrong…</string>
+    <string name="app_version">Version: %1$s</string>
+
+    <!-- Autofill service dialog -->
+    <string name="enable_autofill_title">Almost there!</string>
+    <string name="enable_autofill_description">Enable the Adyen Test Cards service to easily fill in test data.</string>
+    <string name="enable_autofill_confirm">Go to settings</string>
+    <string name="enable_autofill_dismiss">Cancel</string>
 </resources>

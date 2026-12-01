@@ -10,6 +10,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import com.adyen.testcards.R
 import com.adyen.testcards.domain.CombinedPaymentMethods
 import com.adyen.testcards.domain.TestDataItem
 
@@ -42,9 +44,14 @@ internal fun PaymentMethodList(
         onFavoriteClick(item, isFavorite)
     }
 
+    // Resolved here, because the list content below isn't composable.
+    val favoritesTitle = stringResource(R.string.favorites)
+    val creditCardsTitle = stringResource(R.string.credit_cards)
+
     LazyColumn(state = listState, contentPadding = contentPadding, modifier = modifier.fillMaxSize()) {
         if (paymentMethods.hasFavorites()) {
             favoritesSection(
+                favoritesTitle,
                 paymentMethods.favoriteCreditCards,
                 paymentMethods.favoriteEntries,
                 onFavoriteToggle,
@@ -53,7 +60,7 @@ internal fun PaymentMethodList(
         }
 
         if (paymentMethods.creditCards.isNotEmpty()) {
-            creditCardSection(paymentMethods.creditCards, onFavoriteToggle, onItemClick)
+            creditCardSection(creditCardsTitle, paymentMethods.creditCards, onFavoriteToggle, onItemClick)
         }
 
         paymentMethods.paymentMethods.forEach { paymentMethod ->

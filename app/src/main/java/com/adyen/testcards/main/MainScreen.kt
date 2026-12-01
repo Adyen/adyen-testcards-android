@@ -28,10 +28,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.adyen.testcards.R
 import com.adyen.testcards.domain.TestDataItem
 import com.adyen.testcards.ui.AdyenSearchBar
 import com.adyen.testcards.ui.AppVersion
@@ -100,8 +102,8 @@ private fun MainScreen(
         AlertDialog(
             onDismissRequest = { shouldShowDialog = false },
             icon = { Icon(Icons.Default.Settings, null) },
-            title = { Text("Almost there!") },
-            text = { Text("Enable the Adyen Test Cards service to easily fill in test data.") },
+            title = { Text(stringResource(R.string.enable_autofill_title)) },
+            text = { Text(stringResource(R.string.enable_autofill_description)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -110,14 +112,14 @@ private fun MainScreen(
                         )
                         shouldShowDialog = false
                     },
-                ) { Text("Go to settings") }
+                ) { Text(stringResource(R.string.enable_autofill_confirm)) }
             },
             dismissButton = {
                 TextButton(
                     onClick = {
                         shouldShowDialog = false
                     },
-                ) { Text("Cancel") }
+                ) { Text(stringResource(R.string.enable_autofill_dismiss)) }
             },
         )
     }

@@ -13,12 +13,13 @@ import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.TestDataItem
 
 internal fun LazyListScope.favoritesSection(
+    title: String,
     creditCards: List<CreditCard>,
     entries: List<PaymentMethodEntry>,
     onFavoriteClick: (TestDataItem, Boolean) -> Unit,
     onItemClick: ((TestDataItem) -> Unit)? = null,
 ) {
-    sectionHeader(key = "Favorites", title = "Favorites") {
+    sectionHeader(key = "Favorites", title = title) {
         Icon(
             imageVector = Icons.Default.Favorite,
             contentDescription = null,
