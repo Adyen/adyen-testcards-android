@@ -17,7 +17,7 @@ material = "1.14.0"
 moshi = "1.15.2"
 protobuf = "4.36.2"
 protobufPlugin = "0.10.1"
-spotless = "8.1.0"
+spotless = "8.11.0"
 versionName = "1.1.2"
 
 [libraries]
