@@ -1,7 +1,6 @@
 package com.adyen.testcards.autofill
 
 import android.service.autofill.Dataset
-import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,28 +13,21 @@ import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.domain.PaymentMethodType
 import com.adyen.testcards.domain.SearchUseCase
 import com.adyen.testcards.domain.TestDataItem
+import com.adyen.testcards.ui.PaymentMethodBrowser
 import com.adyen.testcards.ui.PaymentMethodsUIState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 internal class AutofillViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    private val searchUseCase: SearchUseCase,
-    private val getPaymentMethodsUseCase: GetPaymentMethodsUseCase,
-    private val favoriteRepository: FavoriteRepository,
+    getPaymentMethodsUseCase: GetPaymentMethodsUseCase,
+    searchUseCase: SearchUseCase,
+    favoriteRepository: FavoriteRepository,
     private val createDatasetUseCase: CreateDatasetUseCase,
 ) : ViewModel() {
 
@@ -49,90 +41,19 @@ internal class AutofillViewModel @Inject constructor(
     private val _dataset = MutableSharedFlow<Dataset>()
     val dataset = _dataset.asSharedFlow()
 
-    private val viewModelState = MutableStateFlow(
-        AutofillViewModelState(
-            isLoading = true,
-        ),
+    private val browser = PaymentMethodBrowser(
+        getPaymentMethodsUseCase,
+        searchUseCase,
+        favoriteRepository,
+        viewModelScope,
+        filter = ::fillableItems,
     )
 
-    private val searchResults: MutableStateFlow<CombinedPaymentMethods?> = MutableStateFlow(null)
+    val uiState: StateFlow<PaymentMethodsUIState> = browser.uiState
 
-    private val paymentMethodFlow = getPaymentMethodsUseCase.getPaymentMethods()
-        // Filter payment methods to only show the detected payment method
-        .map { result ->
-            result.map { combinedPaymentMethods ->
-                when (detectedPaymentMethod) {
-                    PaymentMethodType.CREDIT_CARD -> CombinedPaymentMethods(
-                        favoriteCreditCards = combinedPaymentMethods.favoriteCreditCards,
-                        creditCards = combinedPaymentMethods.creditCards,
-                    )
+    fun onQueryChange(query: String) = browser.onQueryChange(query)
 
-                    PaymentMethodType.UNKNOWN -> combinedPaymentMethods
-
-                    else -> {
-                        val targets = detectedPaymentMethod.autofillTargets
-                        fun PaymentMethodEntry.canFill() = AutofillFieldMapping.values(this, targets).isNotEmpty()
-                        CombinedPaymentMethods(
-                            favoriteEntries = combinedPaymentMethods.favoriteEntries.filter { it.canFill() },
-                            paymentMethods = combinedPaymentMethods.paymentMethods.mapNotNull { method ->
-                                val entries = method.entries.filter { it.canFill() }
-                                method.copy(entries = entries).takeIf { entries.isNotEmpty() }
-                            },
-                        )
-                    }
-                }
-            }
-        }
-        .onEach { viewModelState.update { it.copy(isLoading = false) } }
-
-    val uiState: StateFlow<PaymentMethodsUIState> = combine(
-        viewModelState,
-        paymentMethodFlow,
-        searchResults,
-    ) { viewModelState, paymentMethods, searchResults ->
-        if (searchResults != null) {
-            viewModelState.copy(paymentMethods = searchResults)
-        } else {
-            paymentMethods.fold(
-                onSuccess = {
-                    backupPaymentMethods = it
-                    viewModelState.copy(paymentMethods = it)
-                },
-                onFailure = {
-                    Log.e("MainViewModel", "Failed to fetch payment methods.", it)
-                    viewModelState.copy(hasError = true)
-                },
-            )
-        }
-    }
-        .map { it.toUIState() }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, viewModelState.value.toUIState())
-
-    private var backupPaymentMethods = viewModelState.value.paymentMethods
-
-    private var searchJob: Job? = null
-
-    fun onQueryChange(query: String) {
-        viewModelState.update { it.copy(query = query) }
-        // Otherwise a slower search for an older query could finish last and overwrite the results.
-        searchJob?.cancel()
-        searchJob = viewModelScope.launch {
-            searchResults.update {
-                if (query.isNotBlank()) {
-                    CombinedPaymentMethods(
-                        creditCards = searchUseCase.searchCreditCards(query, backupPaymentMethods.creditCards),
-                        paymentMethods = searchUseCase.searchPaymentMethods(query, backupPaymentMethods.paymentMethods),
-                    )
-                } else {
-                    null
-                }
-            }
-        }
-    }
-
-    fun onFavoriteClick(item: TestDataItem, isFavorite: Boolean) {
-        viewModelScope.launch { favoriteRepository.setFavorite(item, isFavorite) }
-    }
+    fun onFavoriteClick(item: TestDataItem, isFavorite: Boolean) = browser.onFavoriteClick(item, isFavorite)
 
     fun onPaymentMethodClick(item: TestDataItem) {
         val dataset = createDatasetUseCase.createDataset(item, parsedStructure)
@@ -140,6 +61,31 @@ internal class AutofillViewModel @Inject constructor(
             _dataset.emit(dataset)
         }
     }
+
+    /**
+     * Only keeps the items of the detected payment method that can fill the form.
+     */
+    private fun fillableItems(paymentMethods: CombinedPaymentMethods): CombinedPaymentMethods =
+        when (detectedPaymentMethod) {
+            PaymentMethodType.CREDIT_CARD -> CombinedPaymentMethods(
+                favoriteCreditCards = paymentMethods.favoriteCreditCards,
+                creditCards = paymentMethods.creditCards,
+            )
+
+            PaymentMethodType.UNKNOWN -> paymentMethods
+
+            else -> {
+                val targets = detectedPaymentMethod.autofillTargets
+                fun PaymentMethodEntry.canFill() = AutofillFieldMapping.values(this, targets).isNotEmpty()
+                CombinedPaymentMethods(
+                    favoriteEntries = paymentMethods.favoriteEntries.filter { it.canFill() },
+                    paymentMethods = paymentMethods.paymentMethods.mapNotNull { method ->
+                        val entries = method.entries.filter { it.canFill() }
+                        method.copy(entries = entries).takeIf { entries.isNotEmpty() }
+                    },
+                )
+            }
+        }
 
     private fun detectPaymentMethod(): PaymentMethodType {
         return with(parsedStructure) {
@@ -159,20 +105,5 @@ internal class AutofillViewModel @Inject constructor(
                 else -> PaymentMethodType.UNKNOWN
             }
         }
-    }
-}
-
-private data class AutofillViewModelState(
-    val isLoading: Boolean = false,
-    val query: String = "",
-    val paymentMethods: CombinedPaymentMethods = CombinedPaymentMethods(),
-    val hasError: Boolean = false,
-) {
-
-    fun toUIState(): PaymentMethodsUIState = when {
-        hasError -> PaymentMethodsUIState.Error(query)
-        isLoading -> PaymentMethodsUIState.Loading(query)
-        paymentMethods.isEmpty() -> PaymentMethodsUIState.Empty(query)
-        else -> PaymentMethodsUIState.Content(query, paymentMethods)
     }
 }
