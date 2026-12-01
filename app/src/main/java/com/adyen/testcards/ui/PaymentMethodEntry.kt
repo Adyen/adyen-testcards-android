@@ -13,6 +13,11 @@ import com.adyen.testcards.domain.PaymentMethodEntry
 import com.adyen.testcards.ui.theme.AdyenTheme
 
 /**
+ * Lazy list content type of [PaymentMethodEntry] rows, shared with favorites so their compositions can be reused.
+ */
+internal const val PAYMENT_METHOD_ENTRY_CONTENT_TYPE = "PaymentMethodEntry"
+
+/**
  * A payment method section. Entries with a context (for example a country) are grouped under a header per context.
  */
 internal fun LazyListScope.paymentMethodSection(
@@ -27,7 +32,11 @@ internal fun LazyListScope.paymentMethodSection(
     paymentMethod.entries.groupBy { it.context }.forEach { (context, entries) ->
         if (context != null) groupHeader(key = "${paymentMethod.id}/$context", title = context)
 
-        segmentedItems(entries, key = { it.id }) { entry, shapes, modifier ->
+        segmentedItems(
+            entries,
+            key = { it.id },
+            contentType = { PAYMENT_METHOD_ENTRY_CONTENT_TYPE },
+        ) { entry, shapes, modifier ->
             PaymentMethodEntry(
                 entry = entry,
                 shapes = shapes,
@@ -54,7 +63,7 @@ internal fun PaymentMethodEntry(
         shapes = shapes,
         isFavorite = entry.isFavorite,
         onFavoriteClick = { onFavoriteClick(entry, it) },
-        copyItems = entry.fields.associate { it.label to it.value },
+        copyItems = { entry.fields.associate { it.label to it.value } },
         // Outside of their own section (in favorites) entries show which payment method they belong to.
         overline = listOfNotNull(entry.methodName, entry.context).joinToString(" · ").takeIf { entry.showIcon },
         icon = entry.icon.takeIf { entry.showIcon },

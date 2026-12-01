@@ -28,7 +28,7 @@ internal fun LazyListScope.sectionHeader(
     title: String,
     leadingContent: @Composable () -> Unit,
 ) {
-    item(key = key) {
+    item(key = key, contentType = "SectionHeader") {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -51,7 +51,7 @@ internal fun LazyListScope.groupHeader(
     title: String,
     leadingContent: (@Composable () -> Unit)? = null,
 ) {
-    item(key = key) {
+    item(key = key, contentType = if (leadingContent != null) "GroupHeaderWithIcon" else "GroupHeader") {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -78,9 +78,10 @@ internal fun LazyListScope.groupHeader(
 internal fun <T> LazyListScope.segmentedItems(
     items: List<T>,
     key: (T) -> Any,
+    contentType: (T) -> Any,
     itemContent: @Composable LazyItemScope.(item: T, shapes: ListItemShapes, modifier: Modifier) -> Unit,
 ) {
-    itemsIndexed(items, key = { _, item -> key(item) }) { index, item ->
+    itemsIndexed(items, key = { _, item -> key(item) }, contentType = { _, item -> contentType(item) }) { index, item ->
         val modifier = Modifier
             .animateItem()
             .padding(top = if (index == 0) 0.dp else ListItemDefaults.SegmentedGap)

@@ -17,6 +17,13 @@ import com.adyen.testcards.domain.CreditCard
 import com.adyen.testcards.domain.CreditCardGroup
 import com.adyen.testcards.ui.theme.AdyenTheme
 
+/**
+ * Lazy list content type of [CreditCard] rows, shared with favorites so their compositions can be reused.
+ */
+internal const val CREDIT_CARD_CONTENT_TYPE = "CreditCard"
+
+private val TabularNumbers = TextStyle(fontFeatureSettings = "tnum")
+
 internal fun LazyListScope.creditCardSection(
     groups: List<CreditCardGroup>,
     onFavoriteClick: (CreditCard, Boolean) -> Unit,
@@ -31,7 +38,11 @@ internal fun LazyListScope.creditCardSection(
             PaymentMethodIcon(group.icon, width = 28.dp)
         }
 
-        segmentedItems(group.items, key = { it.number }) { card, shapes, modifier ->
+        segmentedItems(
+            group.items,
+            key = { it.number },
+            contentType = { CREDIT_CARD_CONTENT_TYPE },
+        ) { card, shapes, modifier ->
             CreditCard(
                 card = card,
                 shapes = shapes,
@@ -55,14 +66,16 @@ internal fun CreditCard(
 
     PaymentMethodListItem(
         title = card.number,
-        titleStyle = TextStyle(fontFeatureSettings = "tnum"),
+        titleStyle = TabularNumbers,
         shapes = shapes,
         isFavorite = card.isFavorite,
         onFavoriteClick = { onFavoriteClick(card, it) },
-        copyItems = buildMap {
-            set("Number", card.number)
-            set("Expiry date", card.expiryDate)
-            card.securityCode?.let { set("Security code", it) }
+        copyItems = {
+            buildMap {
+                set("Number", card.number)
+                set("Expiry date", card.expiryDate)
+                card.securityCode?.let { set("Security code", it) }
+            }
         },
         icon = card.icon,
         onClick = onClick?.let { { it(card) } },

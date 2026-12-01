@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Adyen Test Cards"
 include(":app")
+include(":baselineprofile")
 include(":test-data-sync")
