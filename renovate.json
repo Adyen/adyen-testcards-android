@@ -1,36 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "group:all"
   ],
   "labels": [
     "Dependencies"
   ],
-  "packageRules": [
-    {
-      "groupName": "Kotlin Coroutines",
-      "matchPackageNames": [
-        "/org.jetbrains.kotlinx:kotlinx-coroutines.*/"
-      ]
-    },
-    {
-      "groupName": "Kotlin",
-      "matchPackageNames": [
-        "/androidx.compose.compiler:compiler/",
-        "/com.google.devtools.ksp/",
-        "/org.jetbrains.kotlin.*/"
-      ]
-    },
-    {
-      "automerge": true,
-      "minimumReleaseAge": "21 days",
-      "schedule": [
-        "on the first day of the month"
-      ],
-      "matchPackageNames": [
-        "*"
-      ]
-    }
+  "automerge": true,
+  "minimumReleaseAge": "21 days",
+  "schedule": [
+    "on the first day of the month"
   ],
-  "rebaseWhen": "never"
+  "rebaseWhen": "conflicted"
 }
